@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment variables
+.env
+.env.local
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & Database
+*.log
+*.sqlite
+*.db
+*.db-shm
+*.db-wal
+
+# Large raw datasets (exceeds GitHub 100MB limit; download CIC-IDS2017 separately)
+data/raw/
+
+# macOS
+.DS_Store
+Icon?
+
+# Streamlit
+.streamlit/

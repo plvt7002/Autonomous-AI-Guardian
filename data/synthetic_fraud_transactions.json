@@ -1,0 +1,1817 @@
+[
+  {
+    "transaction_id": "tx-norm-003-02",
+    "timestamp": "2026-10-08T12:04:00Z",
+    "account_id": "acc-norm-003",
+    "card_id": "card-norm-0003",
+    "device_id": "dev-norm-003",
+    "ip_address": "198.51.100.13",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 143.39,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-012-04",
+    "timestamp": "2026-10-08T12:06:00Z",
+    "account_id": "acc-norm-012",
+    "card_id": "card-norm-0012",
+    "device_id": "dev-norm-012",
+    "ip_address": "198.51.100.22",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 129.85,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-001-04",
+    "timestamp": "2026-10-08T12:17:00Z",
+    "account_id": "acc-norm-001",
+    "card_id": "card-norm-0001",
+    "device_id": "dev-norm-001",
+    "ip_address": "198.51.100.11",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 17.64,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-008-04",
+    "timestamp": "2026-10-08T12:29:00Z",
+    "account_id": "acc-norm-008",
+    "card_id": "card-norm-0008",
+    "device_id": "dev-norm-008",
+    "ip_address": "198.51.100.18",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 52.01,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-018-03",
+    "timestamp": "2026-10-08T12:33:00Z",
+    "account_id": "acc-norm-018",
+    "card_id": "card-norm-0018",
+    "device_id": "dev-norm-018",
+    "ip_address": "198.51.100.28",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 70.82,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-019-01",
+    "timestamp": "2026-10-08T12:37:00Z",
+    "account_id": "acc-norm-019",
+    "card_id": "card-norm-0019",
+    "device_id": "dev-norm-019",
+    "ip_address": "198.51.100.29",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 134.6,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-020-01",
+    "timestamp": "2026-10-08T12:37:00Z",
+    "account_id": "acc-norm-020",
+    "card_id": "card-norm-0020",
+    "device_id": "dev-norm-020",
+    "ip_address": "198.51.100.30",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 101.19,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-005-03",
+    "timestamp": "2026-10-08T12:41:00Z",
+    "account_id": "acc-norm-005",
+    "card_id": "card-norm-0005",
+    "device_id": "dev-norm-005",
+    "ip_address": "198.51.100.15",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 107.73,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-016-01",
+    "timestamp": "2026-10-08T12:44:00Z",
+    "account_id": "acc-norm-016",
+    "card_id": "card-norm-0016",
+    "device_id": "dev-norm-016",
+    "ip_address": "198.51.100.26",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 138.75,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-024-01",
+    "timestamp": "2026-10-08T12:48:00Z",
+    "account_id": "acc-norm-024",
+    "card_id": "card-norm-0024",
+    "device_id": "dev-norm-024",
+    "ip_address": "198.51.100.34",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 172.3,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-004-02",
+    "timestamp": "2026-10-08T12:50:00Z",
+    "account_id": "acc-norm-004",
+    "card_id": "card-norm-0004",
+    "device_id": "dev-norm-004",
+    "ip_address": "198.51.100.14",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 74.42,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-022-01",
+    "timestamp": "2026-10-08T12:51:00Z",
+    "account_id": "acc-norm-022",
+    "card_id": "card-norm-0022",
+    "device_id": "dev-norm-022",
+    "ip_address": "198.51.100.32",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 22.96,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-023-02",
+    "timestamp": "2026-10-08T12:51:00Z",
+    "account_id": "acc-norm-023",
+    "card_id": "card-norm-0023",
+    "device_id": "dev-norm-023",
+    "ip_address": "198.51.100.33",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 21.23,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-022-02",
+    "timestamp": "2026-10-08T12:56:00Z",
+    "account_id": "acc-norm-022",
+    "card_id": "card-norm-0022",
+    "device_id": "dev-norm-022",
+    "ip_address": "198.51.100.32",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 55.39,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-011-02",
+    "timestamp": "2026-10-08T12:57:00Z",
+    "account_id": "acc-norm-011",
+    "card_id": "card-norm-0011",
+    "device_id": "dev-norm-011",
+    "ip_address": "198.51.100.21",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 38.87,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-001-01",
+    "timestamp": "2026-10-08T12:58:00Z",
+    "account_id": "acc-norm-001",
+    "card_id": "card-norm-0001",
+    "device_id": "dev-norm-001",
+    "ip_address": "198.51.100.11",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 16.81,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-013-02",
+    "timestamp": "2026-10-08T12:58:00Z",
+    "account_id": "acc-norm-013",
+    "card_id": "card-norm-0013",
+    "device_id": "dev-norm-013",
+    "ip_address": "198.51.100.23",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 63.13,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-007-02",
+    "timestamp": "2026-10-08T13:24:00Z",
+    "account_id": "acc-norm-007",
+    "card_id": "card-norm-0007",
+    "device_id": "dev-norm-007",
+    "ip_address": "198.51.100.17",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 76.36,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-008-02",
+    "timestamp": "2026-10-08T13:24:00Z",
+    "account_id": "acc-norm-008",
+    "card_id": "card-norm-0008",
+    "device_id": "dev-norm-008",
+    "ip_address": "198.51.100.18",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 92.24,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-024-02",
+    "timestamp": "2026-10-08T13:26:00Z",
+    "account_id": "acc-norm-024",
+    "card_id": "card-norm-0024",
+    "device_id": "dev-norm-024",
+    "ip_address": "198.51.100.34",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 82.61,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-008-01",
+    "timestamp": "2026-10-08T13:28:00Z",
+    "account_id": "acc-norm-008",
+    "card_id": "card-norm-0008",
+    "device_id": "dev-norm-008",
+    "ip_address": "198.51.100.18",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 104.64,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-022-04",
+    "timestamp": "2026-10-08T13:34:00Z",
+    "account_id": "acc-norm-022",
+    "card_id": "card-norm-0022",
+    "device_id": "dev-norm-022",
+    "ip_address": "198.51.100.32",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 60.55,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-002-02",
+    "timestamp": "2026-10-08T13:42:00Z",
+    "account_id": "acc-norm-002",
+    "card_id": "card-norm-0002",
+    "device_id": "dev-norm-002",
+    "ip_address": "198.51.100.12",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 136.01,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-014-02",
+    "timestamp": "2026-10-08T13:42:00Z",
+    "account_id": "acc-norm-014",
+    "card_id": "card-norm-0014",
+    "device_id": "dev-norm-014",
+    "ip_address": "198.51.100.24",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 38.86,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-017-04",
+    "timestamp": "2026-10-08T13:43:00Z",
+    "account_id": "acc-norm-017",
+    "card_id": "card-norm-0017",
+    "device_id": "dev-norm-017",
+    "ip_address": "198.51.100.27",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 135.48,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-009-03",
+    "timestamp": "2026-10-08T13:49:00Z",
+    "account_id": "acc-norm-009",
+    "card_id": "card-norm-0009",
+    "device_id": "dev-norm-009",
+    "ip_address": "198.51.100.19",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 125.56,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-003-01",
+    "timestamp": "2026-10-08T13:53:00Z",
+    "account_id": "acc-norm-003",
+    "card_id": "card-norm-0003",
+    "device_id": "dev-norm-003",
+    "ip_address": "198.51.100.13",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 89.99,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-006-01",
+    "timestamp": "2026-10-08T13:57:00Z",
+    "account_id": "acc-norm-006",
+    "card_id": "card-norm-0006",
+    "device_id": "dev-norm-006",
+    "ip_address": "198.51.100.16",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 145.85,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-019-02",
+    "timestamp": "2026-10-08T13:58:00Z",
+    "account_id": "acc-norm-019",
+    "card_id": "card-norm-0019",
+    "device_id": "dev-norm-019",
+    "ip_address": "198.51.100.29",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 24.13,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-006-02",
+    "timestamp": "2026-10-08T14:00:00Z",
+    "account_id": "acc-norm-006",
+    "card_id": "card-norm-0006",
+    "device_id": "dev-norm-006",
+    "ip_address": "198.51.100.16",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 161.97,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-015-04",
+    "timestamp": "2026-10-08T14:03:00Z",
+    "account_id": "acc-norm-015",
+    "card_id": "card-norm-0015",
+    "device_id": "dev-norm-015",
+    "ip_address": "198.51.100.25",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 22.49,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-001-02",
+    "timestamp": "2026-10-08T14:06:00Z",
+    "account_id": "acc-norm-001",
+    "card_id": "card-norm-0001",
+    "device_id": "dev-norm-001",
+    "ip_address": "198.51.100.11",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 51.0,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-010-02",
+    "timestamp": "2026-10-08T14:07:00Z",
+    "account_id": "acc-norm-010",
+    "card_id": "card-norm-0010",
+    "device_id": "dev-norm-010",
+    "ip_address": "198.51.100.20",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 141.01,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-010-03",
+    "timestamp": "2026-10-08T14:15:00Z",
+    "account_id": "acc-norm-010",
+    "card_id": "card-norm-0010",
+    "device_id": "dev-norm-010",
+    "ip_address": "198.51.100.20",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 141.36,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-005-01",
+    "timestamp": "2026-10-08T14:16:00Z",
+    "account_id": "acc-norm-005",
+    "card_id": "card-norm-0005",
+    "device_id": "dev-norm-005",
+    "ip_address": "198.51.100.15",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 151.73,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-017-02",
+    "timestamp": "2026-10-08T14:16:00Z",
+    "account_id": "acc-norm-017",
+    "card_id": "card-norm-0017",
+    "device_id": "dev-norm-017",
+    "ip_address": "198.51.100.27",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 103.52,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-007-03",
+    "timestamp": "2026-10-08T14:17:00Z",
+    "account_id": "acc-norm-007",
+    "card_id": "card-norm-0007",
+    "device_id": "dev-norm-007",
+    "ip_address": "198.51.100.17",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 133.56,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-014-01",
+    "timestamp": "2026-10-08T14:33:00Z",
+    "account_id": "acc-norm-014",
+    "card_id": "card-norm-0014",
+    "device_id": "dev-norm-014",
+    "ip_address": "198.51.100.24",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 157.69,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-015-02",
+    "timestamp": "2026-10-08T14:46:00Z",
+    "account_id": "acc-norm-015",
+    "card_id": "card-norm-0015",
+    "device_id": "dev-norm-015",
+    "ip_address": "198.51.100.25",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 96.78,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-004-01",
+    "timestamp": "2026-10-08T14:53:00Z",
+    "account_id": "acc-norm-004",
+    "card_id": "card-norm-0004",
+    "device_id": "dev-norm-004",
+    "ip_address": "198.51.100.14",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 30.13,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-006-01",
+    "timestamp": "2026-10-08T15:02:00Z",
+    "account_id": "acc-syndicate-006",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 2737.31,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-008-01",
+    "timestamp": "2026-10-08T15:02:00Z",
+    "account_id": "acc-syndicate-008",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 3554.67,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-005-04",
+    "timestamp": "2026-10-08T15:06:00Z",
+    "account_id": "acc-norm-005",
+    "card_id": "card-norm-0005",
+    "device_id": "dev-norm-005",
+    "ip_address": "198.51.100.15",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 112.09,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-015-03",
+    "timestamp": "2026-10-08T15:06:00Z",
+    "account_id": "acc-norm-015",
+    "card_id": "card-norm-0015",
+    "device_id": "dev-norm-015",
+    "ip_address": "198.51.100.25",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 164.08,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-018-01",
+    "timestamp": "2026-10-08T15:12:00Z",
+    "account_id": "acc-norm-018",
+    "card_id": "card-norm-0018",
+    "device_id": "dev-norm-018",
+    "ip_address": "198.51.100.28",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 88.07,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-001-04",
+    "timestamp": "2026-10-08T15:14:00Z",
+    "account_id": "acc-syndicate-001",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 3208.8,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-025-02",
+    "timestamp": "2026-10-08T15:15:00Z",
+    "account_id": "acc-norm-025",
+    "card_id": "card-norm-0025",
+    "device_id": "dev-norm-025",
+    "ip_address": "198.51.100.35",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 12.87,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-012-02",
+    "timestamp": "2026-10-08T15:16:00Z",
+    "account_id": "acc-norm-012",
+    "card_id": "card-norm-0012",
+    "device_id": "dev-norm-012",
+    "ip_address": "198.51.100.22",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 115.29,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-004-02",
+    "timestamp": "2026-10-08T15:20:00Z",
+    "account_id": "acc-syndicate-004",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 2584.98,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-009-03",
+    "timestamp": "2026-10-08T15:23:00Z",
+    "account_id": "acc-syndicate-009",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 3423.71,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-006-02",
+    "timestamp": "2026-10-08T15:25:00Z",
+    "account_id": "acc-syndicate-006",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": null,
+    "amount": 1235.72,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-009-01",
+    "timestamp": "2026-10-08T15:26:00Z",
+    "account_id": "acc-norm-009",
+    "card_id": "card-norm-0009",
+    "device_id": "dev-norm-009",
+    "ip_address": "198.51.100.19",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 58.69,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-025-01",
+    "timestamp": "2026-10-08T15:26:00Z",
+    "account_id": "acc-norm-025",
+    "card_id": "card-norm-0025",
+    "device_id": "dev-norm-025",
+    "ip_address": "198.51.100.35",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 168.17,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-021-01",
+    "timestamp": "2026-10-08T15:29:00Z",
+    "account_id": "acc-norm-021",
+    "card_id": "card-norm-0021",
+    "device_id": "dev-norm-021",
+    "ip_address": "198.51.100.31",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 45.35,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-003-03",
+    "timestamp": "2026-10-08T15:30:00Z",
+    "account_id": "acc-syndicate-003",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 4622.22,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-008-03",
+    "timestamp": "2026-10-08T15:34:00Z",
+    "account_id": "acc-syndicate-008",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": null,
+    "amount": 1981.42,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-003-03",
+    "timestamp": "2026-10-08T15:37:00Z",
+    "account_id": "acc-norm-003",
+    "card_id": "card-norm-0003",
+    "device_id": "dev-norm-003",
+    "ip_address": "198.51.100.13",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 71.19,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-012-01",
+    "timestamp": "2026-10-08T15:37:00Z",
+    "account_id": "acc-norm-012",
+    "card_id": "card-norm-0012",
+    "device_id": "dev-norm-012",
+    "ip_address": "198.51.100.22",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 115.38,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-017-03",
+    "timestamp": "2026-10-08T15:37:00Z",
+    "account_id": "acc-norm-017",
+    "card_id": "card-norm-0017",
+    "device_id": "dev-norm-017",
+    "ip_address": "198.51.100.27",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 178.85,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-001-03",
+    "timestamp": "2026-10-08T15:39:00Z",
+    "account_id": "acc-syndicate-001",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": null,
+    "amount": 1690.6,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-002-03",
+    "timestamp": "2026-10-08T15:40:00Z",
+    "account_id": "acc-syndicate-002",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 1171.83,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-021-02",
+    "timestamp": "2026-10-08T15:41:00Z",
+    "account_id": "acc-norm-021",
+    "card_id": "card-norm-0021",
+    "device_id": "dev-norm-021",
+    "ip_address": "198.51.100.31",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 73.62,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-023-01",
+    "timestamp": "2026-10-08T15:47:00Z",
+    "account_id": "acc-norm-023",
+    "card_id": "card-norm-0023",
+    "device_id": "dev-norm-023",
+    "ip_address": "198.51.100.33",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 151.88,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-003-01",
+    "timestamp": "2026-10-08T15:47:00Z",
+    "account_id": "acc-syndicate-003",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 1217.23,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-018-02",
+    "timestamp": "2026-10-08T15:52:00Z",
+    "account_id": "acc-norm-018",
+    "card_id": "card-norm-0018",
+    "device_id": "dev-norm-018",
+    "ip_address": "198.51.100.28",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 33.37,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-007-01",
+    "timestamp": "2026-10-08T15:53:00Z",
+    "account_id": "acc-norm-007",
+    "card_id": "card-norm-0007",
+    "device_id": "dev-norm-007",
+    "ip_address": "198.51.100.17",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 122.16,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-013-03",
+    "timestamp": "2026-10-08T15:53:00Z",
+    "account_id": "acc-norm-013",
+    "card_id": "card-norm-0013",
+    "device_id": "dev-norm-013",
+    "ip_address": "198.51.100.23",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 13.06,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-010-01",
+    "timestamp": "2026-10-08T15:55:00Z",
+    "account_id": "acc-norm-010",
+    "card_id": "card-norm-0010",
+    "device_id": "dev-norm-010",
+    "ip_address": "198.51.100.20",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 37.15,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-021-03",
+    "timestamp": "2026-10-08T16:00:00Z",
+    "account_id": "acc-norm-021",
+    "card_id": "card-norm-0021",
+    "device_id": "dev-norm-021",
+    "ip_address": "198.51.100.31",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 161.51,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-007-01",
+    "timestamp": "2026-10-08T16:02:00Z",
+    "account_id": "acc-syndicate-007",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 2391.16,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-017-01",
+    "timestamp": "2026-10-08T16:04:00Z",
+    "account_id": "acc-norm-017",
+    "card_id": "card-norm-0017",
+    "device_id": "dev-norm-017",
+    "ip_address": "198.51.100.27",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 175.83,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-005-02",
+    "timestamp": "2026-10-08T16:07:00Z",
+    "account_id": "acc-syndicate-005",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 2493.56,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-020-02",
+    "timestamp": "2026-10-08T16:09:00Z",
+    "account_id": "acc-norm-020",
+    "card_id": "card-norm-0020",
+    "device_id": "dev-norm-020",
+    "ip_address": "198.51.100.30",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 49.46,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-008-02",
+    "timestamp": "2026-10-08T16:16:00Z",
+    "account_id": "acc-syndicate-008",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": null,
+    "amount": 4583.85,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-013-04",
+    "timestamp": "2026-10-08T16:17:00Z",
+    "account_id": "acc-norm-013",
+    "card_id": "card-norm-0013",
+    "device_id": "dev-norm-013",
+    "ip_address": "198.51.100.23",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 143.94,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-007-03",
+    "timestamp": "2026-10-08T16:17:00Z",
+    "account_id": "acc-syndicate-007",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 3335.54,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-002-01",
+    "timestamp": "2026-10-08T16:19:00Z",
+    "account_id": "acc-norm-002",
+    "card_id": "card-norm-0002",
+    "device_id": "dev-norm-002",
+    "ip_address": "198.51.100.12",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 116.35,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-002-01",
+    "timestamp": "2026-10-08T16:20:00Z",
+    "account_id": "acc-syndicate-002",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 1172.94,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-011-01",
+    "timestamp": "2026-10-08T16:21:00Z",
+    "account_id": "acc-norm-011",
+    "card_id": "card-norm-0011",
+    "device_id": "dev-norm-011",
+    "ip_address": "198.51.100.21",
+    "merchant_id": "merch-supermarket-01",
+    "target_account_id": null,
+    "amount": 97.63,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-012-03",
+    "timestamp": "2026-10-08T16:31:00Z",
+    "account_id": "acc-norm-012",
+    "card_id": "card-norm-0012",
+    "device_id": "dev-norm-012",
+    "ip_address": "198.51.100.22",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 55.87,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-015-01",
+    "timestamp": "2026-10-08T16:32:00Z",
+    "account_id": "acc-norm-015",
+    "card_id": "card-norm-0015",
+    "device_id": "dev-norm-015",
+    "ip_address": "198.51.100.25",
+    "merchant_id": "merch-gas-station-05",
+    "target_account_id": null,
+    "amount": 170.94,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-016-02",
+    "timestamp": "2026-10-08T16:33:00Z",
+    "account_id": "acc-norm-016",
+    "card_id": "card-norm-0016",
+    "device_id": "dev-norm-016",
+    "ip_address": "198.51.100.26",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 144.61,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-005-02",
+    "timestamp": "2026-10-08T16:35:00Z",
+    "account_id": "acc-norm-005",
+    "card_id": "card-norm-0005",
+    "device_id": "dev-norm-005",
+    "ip_address": "198.51.100.15",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 34.03,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-013-01",
+    "timestamp": "2026-10-08T16:35:00Z",
+    "account_id": "acc-norm-013",
+    "card_id": "card-norm-0013",
+    "device_id": "dev-norm-013",
+    "ip_address": "198.51.100.23",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 142.03,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-022-03",
+    "timestamp": "2026-10-08T16:35:00Z",
+    "account_id": "acc-norm-022",
+    "card_id": "card-norm-0022",
+    "device_id": "dev-norm-022",
+    "ip_address": "198.51.100.32",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 89.89,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-001-03",
+    "timestamp": "2026-10-08T16:40:00Z",
+    "account_id": "acc-norm-001",
+    "card_id": "card-norm-0001",
+    "device_id": "dev-norm-001",
+    "ip_address": "198.51.100.11",
+    "merchant_id": "merch-ecommerce-global",
+    "target_account_id": null,
+    "amount": 27.5,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-018-04",
+    "timestamp": "2026-10-08T16:44:00Z",
+    "account_id": "acc-norm-018",
+    "card_id": "card-norm-0018",
+    "device_id": "dev-norm-018",
+    "ip_address": "198.51.100.28",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 52.19,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-008-03",
+    "timestamp": "2026-10-08T16:46:00Z",
+    "account_id": "acc-norm-008",
+    "card_id": "card-norm-0008",
+    "device_id": "dev-norm-008",
+    "ip_address": "198.51.100.18",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 50.38,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-009-02",
+    "timestamp": "2026-10-08T16:51:00Z",
+    "account_id": "acc-norm-009",
+    "card_id": "card-norm-0009",
+    "device_id": "dev-norm-009",
+    "ip_address": "198.51.100.19",
+    "merchant_id": "merch-utility-power",
+    "target_account_id": null,
+    "amount": 163.67,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-007-02",
+    "timestamp": "2026-10-08T16:52:00Z",
+    "account_id": "acc-syndicate-007",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 4201.61,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-020-03",
+    "timestamp": "2026-10-08T16:53:00Z",
+    "account_id": "acc-norm-020",
+    "card_id": "card-norm-0020",
+    "device_id": "dev-norm-020",
+    "ip_address": "198.51.100.30",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 111.9,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-001-01",
+    "timestamp": "2026-10-08T16:56:00Z",
+    "account_id": "acc-syndicate-001",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 2062.47,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-norm-010-04",
+    "timestamp": "2026-10-08T16:59:00Z",
+    "account_id": "acc-norm-010",
+    "card_id": "card-norm-0010",
+    "device_id": "dev-norm-010",
+    "ip_address": "198.51.100.20",
+    "merchant_id": "merch-coffee-chain-02",
+    "target_account_id": null,
+    "amount": 81.4,
+    "currency": "USD",
+    "channel": "mobile",
+    "is_fraud": false,
+    "metadata": {
+      "synthetic_type": "normal_consumer"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-002-02",
+    "timestamp": "2026-10-08T17:02:00Z",
+    "account_id": "acc-syndicate-002",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": null,
+    "amount": 2911.12,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-006-03",
+    "timestamp": "2026-10-08T17:09:00Z",
+    "account_id": "acc-syndicate-006",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 1984.28,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-009-02",
+    "timestamp": "2026-10-08T17:09:00Z",
+    "account_id": "acc-syndicate-009",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": null,
+    "amount": 2855.27,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-008-04",
+    "timestamp": "2026-10-08T17:21:00Z",
+    "account_id": "acc-syndicate-008",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 1556.25,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-001-02",
+    "timestamp": "2026-10-08T17:22:00Z",
+    "account_id": "acc-syndicate-001",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 3531.3,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-004-03",
+    "timestamp": "2026-10-08T17:24:00Z",
+    "account_id": "acc-syndicate-004",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 2988.85,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-004-01",
+    "timestamp": "2026-10-08T17:28:00Z",
+    "account_id": "acc-syndicate-004",
+    "card_id": "card-stolen-9902",
+    "device_id": "dev-mule-shared-B",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-p2p-escrow-03",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 3268.62,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-008-05",
+    "timestamp": "2026-10-08T17:34:00Z",
+    "account_id": "acc-syndicate-008",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.88",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 1771.46,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-005-03",
+    "timestamp": "2026-10-08T17:45:00Z",
+    "account_id": "acc-syndicate-005",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 2119.99,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-005-01",
+    "timestamp": "2026-10-08T17:51:00Z",
+    "account_id": "acc-syndicate-005",
+    "card_id": "card-stolen-9903",
+    "device_id": "dev-mule-shared-C",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-crypto-gateway-01",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 3743.15,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-003-02",
+    "timestamp": "2026-10-08T17:52:00Z",
+    "account_id": "acc-syndicate-003",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": null,
+    "amount": 4311.09,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  },
+  {
+    "transaction_id": "tx-fraud-009-01",
+    "timestamp": "2026-10-08T17:55:00Z",
+    "account_id": "acc-syndicate-009",
+    "card_id": "card-stolen-9901",
+    "device_id": "dev-mule-shared-A",
+    "ip_address": "203.0.113.89",
+    "merchant_id": "merch-luxury-watches-02",
+    "target_account_id": "acc-syndicate-001",
+    "amount": 3423.53,
+    "currency": "USD",
+    "channel": "web",
+    "is_fraud": true,
+    "metadata": {
+      "synthetic_type": "fraud_syndicate",
+      "ring_id": "ring-cluster-001"
+    }
+  }
+]
