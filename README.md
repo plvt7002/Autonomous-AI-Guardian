@@ -35,6 +35,20 @@
 
 ---
 
+## Dashboard Preview
+
+Screenshots of the TRACE SOC Workbench (`docs/screenshots/`):
+
+| Overview | Attack Graph |
+| :---: | :---: |
+| ![TRACE Overview Dashboard](docs/screenshots/overview.png) | ![TRACE Causal Attack Graph](docs/screenshots/attack_graph.png) |
+
+| SOAR Containment | Benchmark Evaluation |
+| :---: | :---: |
+| ![TRACE SOAR Containment Playbooks](docs/screenshots/containment.png) | ![TRACE Validation Benchmarks](docs/screenshots/benchmarks.png) |
+
+---
+
 ## System Architecture
 
 ```mermaid
@@ -131,10 +145,10 @@ Numbers below are reproduced verbatim from `.venv/bin/python evaluate.py --inclu
 
 | Dataset | Provenance | Raw Alerts | Clustered Incidents | Alert Compression Ratio | Stage Recall (GT) / Preservation | MITRE Mapping Agreement (Rule-Aligned) | Correlation Runtime (ms) |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| CIC-IDS2017 Balanced Multi-Attack Slice (7 CSVs) | real | 3713 | 28 (14 sig / 14 noise) | 132.61x (99.25%) | 100.00% (6/6 preserv.) | 100.00% (1718/1718) | 4.716 |
-| UNSW-NB15 Real CSV (UNSW_NB15_testing-set.csv) | real | 3244 | 17 (14 sig / 3 noise) | 190.82x (99.48%) | 100.00% (5/5 preserv.) | 100.00% (1244/1244) | 4.506 |
-| OTRF Mordor Real Capture (mordor_covenant_smb_CreateRequest.json) | real | 506 | 32 (32 sig / 0 noise) | 15.81x (93.68%) | 100.00% (4/4 preserv.) | 100.00% (419/419) | 2.169 |
-| Multi-Source APT Replay (Simulated) | simulated | 5395 | 104 (88 sig / 16 noise) | 51.88x (98.07%) | 100.00% (7/7 GT recall) | 100.00% (1704/1704) | 22.900 |
+| CIC-IDS2017 Balanced Multi-Attack Slice (7 CSVs) | real | 3713 | 28 (14 sig / 14 noise) | 132.61x (99.25%) | 100.00% (6/6 preserv.) | 100.00% (1718/1718) | 4.577 |
+| UNSW-NB15 Real CSV (UNSW_NB15_testing-set.csv) | real | 3244 | 17 (14 sig / 3 noise) | 190.82x (99.48%) | 100.00% (5/5 preserv.) | 100.00% (1244/1244) | 4.282 |
+| OTRF Mordor Real Capture (mordor_covenant_smb_CreateRequest.json) | real | 506 | 32 (32 sig / 0 noise) | 15.81x (93.68%) | 100.00% (4/4 preserv.) | 100.00% (419/419) | 2.356 |
+| Multi-Source APT Replay (Simulated) | simulated | 5395 | 104 (88 sig / 16 noise) | 51.88x (98.07%) | 100.00% (7/7 GT recall) | 100.00% (1704/1704) | 21.883 |
 
 ### Graph Topology & Data Notes
 | Dataset | Nodes | Edges | Valid DAG | Detected Stages | Notes |
@@ -142,11 +156,11 @@ Numbers below are reproduced verbatim from `.venv/bin/python evaluate.py --inclu
 | CIC-IDS2017 Balanced Multi-Attack Slice (7 CSVs) | 14 | 0 | Yes | [1, 2, 3, 4, 5, 7] | No IP columns in source CSV; No host column in source CSV |
 | UNSW-NB15 Real CSV (UNSW_NB15_testing-set.csv) | 14 | 0 | Yes | [1, 2, 5, 6, 7] | No IP columns in source CSV; No host column in source CSV |
 | OTRF Mordor Real Capture (mordor_covenant_smb_CreateRequest.json) | 32 | 53 | Yes | [3, 4, 5, 6] | OK |
-| Multi-Source APT Replay (Simulated) | 88 | 156 | Yes | [1, 2, 3, 4, 5, 6, 7] | OK |
+| Multi-Source APT Replay (Simulated) | 88 | 147 | Yes | [1, 2, 3, 4, 5, 6, 7] | OK |
 
 ### Honest Known Gaps & Methodological Notes
 
-- **IP-less CSV exports are NetFlow clustering & MITRE benchmarks (0 edges):** Standard 79-column CIC-IDS2017 and 45-column UNSW-NB15 CSV splits omit source/destination IP and host identifiers. Rather than synthesizing fake entity links or ungrounded temporal edges, `build_attack_graph` reports `0` edges on those datasets while still producing clustered stage nodes and valid DAGs. Real host/network telemetry with entity identifiers (such as OTRF Mordor JSON: 32 nodes, 53 edges) and the simulated multi-source APT replay (88 nodes, 156 edges) provide connected causal paths and SOAR containment actions.
+- **IP-less CSV exports are NetFlow clustering & MITRE benchmarks (0 edges):** Standard 79-column CIC-IDS2017 and 45-column UNSW-NB15 CSV splits omit source/destination IP and host identifiers. Rather than synthesizing fake entity links or ungrounded temporal edges, `build_attack_graph` reports `0` edges on those datasets while still producing clustered stage nodes and valid DAGs. Real host/network telemetry with entity identifiers (such as OTRF Mordor JSON: 32 nodes, 53 edges) and the simulated multi-source APT replay (88 nodes, 147 edges) provide connected causal paths and SOAR containment actions.
 - **MITRE Mapping Agreement (Rule-Aligned) scope:** Deterministic parser-to-mapper ATT&CK Enterprise v14.1 validation comparing `map_event_to_mitre()` against parser label maps (not an independent human-annotated technique corpus). Similarly, **Stage Recall (GT)** is computed against the external `data/replay/multistage_attack_ground_truth.json` file only for `multistage_replay`, while real public datasets without an external campaign ground-truth file are reported explicitly as **Stage Preservation Rate** (`preserv.`).
 
 ---

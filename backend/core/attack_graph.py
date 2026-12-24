@@ -213,6 +213,45 @@ def _entity_pivot(src: AlertCluster, dst: AlertCluster) -> Tuple[List[str], floa
     return pivots, score
 
 
+def _is_weak_single_ip_pivot(
+    src: AlertCluster,
+    tgt: AlertCluster,
+    pivots: List[str],
+    time_delta_s: float,
+    stage_delta: int,
+    single_ip_max_time_gap_seconds: int,
+) -> bool:
+    """Guard against false correlation when alerts share ONLY a single non-directional IP.
+
+    Prevents unrelated alerts behind a corporate NAT/VPN, shared DNS/DC server,
+    or noisy scanner from linking solely on a single ``src_ip`` or ``dst_ip``
+    when either:
+      - The time gap exceeds ``single_ip_max_time_gap_seconds``, or
+      - Both clusters carry incompatible entity context (distinct explicit
+        ``host`` and distinct explicit ``user``) on a same-stage link or a
+        shared ``dst_ip`` link.
+    Directional ``ip_hop`` pivots (``src.dst_ip == dst.src_ip``) are preserved.
+    """
+    if len(pivots) != 1:
+        return False
+    pivot_kind = pivots[0].split(":", 1)[0]
+    if pivot_kind not in {"src_ip", "dst_ip"}:
+        return False
+    if time_delta_s > single_ip_max_time_gap_seconds:
+        return True
+    has_incompatible_context = bool(
+        src.host
+        and tgt.host
+        and src.host.lower() != tgt.host.lower()
+        and src.user
+        and tgt.user
+        and src.user.lower() != tgt.user.lower()
+    )
+    if has_incompatible_context and (stage_delta == 0 or pivot_kind == "dst_ip"):
+        return True
+    return False
+
+
 def _edge_id(source: str, target: str) -> str:
     digest = hashlib.sha256(f"{source}->{target}".encode("utf-8")).hexdigest()[:12]
     return f"edge-{digest}"
@@ -239,10 +278,12 @@ class AttackGraphBuilder:
         max_time_gap_seconds: int = 3600,
         max_parents_per_node: int = 2,
         include_noise: bool = False,
+        single_ip_max_time_gap_seconds: int = 1800,
     ) -> None:
         self.max_time_gap_seconds = max_time_gap_seconds
         self.max_parents_per_node = max_parents_per_node
         self.include_noise = include_noise
+        self.single_ip_max_time_gap_seconds = single_ip_max_time_gap_seconds
 
     def build(self, clusters: Sequence[AlertCluster]) -> Tuple[nx.DiGraph, AttackGraphResult]:
         start_perf = time.perf_counter()
@@ -320,6 +361,15 @@ class AttackGraphBuilder:
 
                 pivots, pivot_score = _entity_pivot(src, tgt)
                 if not pivots or pivot_score <= 0:
+                    continue
+                if _is_weak_single_ip_pivot(
+                    src,
+                    tgt,
+                    pivots,
+                    time_delta_s,
+                    stage_delta,
+                    self.single_ip_max_time_gap_seconds,
+                ):
                     continue
 
                 # Reward minimal forward stage transition + tight temporal proximity
@@ -579,12 +629,14 @@ def build_attack_graph(
     max_time_gap_seconds: int = 3600,
     max_parents_per_node: int = 2,
     include_noise: bool = False,
+    single_ip_max_time_gap_seconds: int = 1800,
 ) -> AttackGraphResult:
     """Convenience wrapper returning the React Flow JSON-compatible ``AttackGraphResult``."""
     builder = AttackGraphBuilder(
         max_time_gap_seconds=max_time_gap_seconds,
         max_parents_per_node=max_parents_per_node,
         include_noise=include_noise,
+        single_ip_max_time_gap_seconds=single_ip_max_time_gap_seconds,
     )
     _, result = builder.build(clusters)
     return result

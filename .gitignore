@@ -45,8 +45,10 @@ htmlcov/
 *.db-shm
 *.db-wal
 
-# Large raw datasets (exceeds GitHub 100MB limit; download CIC-IDS2017 separately)
-data/raw/
+# Large raw datasets (exceeds GitHub 100MB limit; download CIC-IDS2017 & UNSW-NB15 separately)
+# Keep the ~650 KB real OTRF Mordor sample tracked for fresh-clone reproducibility
+data/raw/*
+!data/raw/mordor_covenant_smb_CreateRequest.json
 
 # macOS
 .DS_Store
