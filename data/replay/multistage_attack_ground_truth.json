@@ -1,0 +1,240 @@
+{
+  "campaign_id": "CAMP-APT-01",
+  "seed": 2026,
+  "total_events": 5395,
+  "campaign_events": 125,
+  "noise_events": 5270,
+  "ideal_compression_ratio": 5395.0,
+  "by_source_type": {
+    "firewall": 2199,
+    "endpoint": 914,
+    "auth": 1150,
+    "dns": 1132
+  },
+  "by_severity": {
+    "LOW": 4857,
+    "MEDIUM": 438,
+    "HIGH": 74,
+    "CRITICAL": 26
+  },
+  "time_range_start": "2026-12-01T08:00:02+00:00",
+  "time_range_end": "2026-12-01T10:10:00+00:00",
+  "attacker_ips": [
+    "185.220.101.42",
+    "91.214.124.77"
+  ],
+  "compromised_hosts": [
+    "web-dmz-01",
+    "app-srv-02",
+    "db-srv-01",
+    "dc-01"
+  ],
+  "compromised_users": [
+    "iis_apppool",
+    "svc_sql",
+    "domain_admin_backup"
+  ],
+  "c2_domains": [
+    "c2-sync.darkrelay.example",
+    "exfil.darkrelay.example"
+  ],
+  "stages": [
+    {
+      "stage": "1_discovery",
+      "tactic": "Discovery",
+      "techniques": [
+        "T1046"
+      ],
+      "count": 24
+    },
+    {
+      "stage": "2_initial_access",
+      "tactic": "Initial Access",
+      "techniques": [
+        "T1190",
+        "T1059.001",
+        "T1105"
+      ],
+      "count": 8
+    },
+    {
+      "stage": "3_command_and_control",
+      "tactic": "Command and Control",
+      "techniques": [
+        "T1071.004",
+        "T1071.001"
+      ],
+      "count": 28
+    },
+    {
+      "stage": "4_credential_access",
+      "tactic": "Credential Access",
+      "techniques": [
+        "T1110",
+        "T1558.003",
+        "T1003.001"
+      ],
+      "count": 27
+    },
+    {
+      "stage": "5_lateral_movement",
+      "tactic": "Lateral Movement",
+      "techniques": [
+        "T1021.002",
+        "T1078",
+        "T1570",
+        "T1047"
+      ],
+      "count": 12
+    },
+    {
+      "stage": "6_persistence_and_discovery",
+      "tactic": "Persistence",
+      "techniques": [
+        "T1053.005",
+        "T1543.003",
+        "T1033",
+        "T1482",
+        "T1087.002"
+      ],
+      "count": 5
+    },
+    {
+      "stage": "7_exfiltration",
+      "tactic": "Exfiltration",
+      "techniques": [
+        "T1567",
+        "T1048.003",
+        "T1572"
+      ],
+      "count": 21
+    }
+  ],
+  "campaign_event_ids": [
+    "evt-replay-4ea6e5ba87e4a013",
+    "evt-replay-65857e0c9ec1432d",
+    "evt-replay-c5f80df88b9583fa",
+    "evt-replay-1964e27e059bee2d",
+    "evt-replay-27f4503ffe21eb03",
+    "evt-replay-4aaaf072f1d2fa31",
+    "evt-replay-2e209d2014f98dae",
+    "evt-replay-d365a3f1274b6f6b",
+    "evt-replay-44f34795d8de9e41",
+    "evt-replay-6f5b065b47b09467",
+    "evt-replay-1a1d50f8b1e207f6",
+    "evt-replay-9eb347d45eccae6e",
+    "evt-replay-1a1cafd5a3e394d0",
+    "evt-replay-8edcb51083b34701",
+    "evt-replay-08543e36b4552ec3",
+    "evt-replay-bd84f6e4d4bf118c",
+    "evt-replay-cfb082069e5adf36",
+    "evt-replay-9b523c9670977053",
+    "evt-replay-92ee9ca6004b80fc",
+    "evt-replay-062d25243cb26076",
+    "evt-replay-29703ee8a3b56870",
+    "evt-replay-4142096e0c4ba1c4",
+    "evt-replay-d26e7e32c32e74bf",
+    "evt-replay-73fbc25c92157768",
+    "evt-replay-76bbde0be3cc408e",
+    "evt-replay-4b41fb0f54cab88c",
+    "evt-replay-4025ad5b3e8dacf7",
+    "evt-replay-476b0c3cea66d302",
+    "evt-replay-d596922ac3017dd0",
+    "evt-replay-3083b23abdbc83a7",
+    "evt-replay-f3b3a54b22187c28",
+    "evt-replay-bb4ce38b4c5ed161",
+    "evt-replay-5a14f5a52545ed6a",
+    "evt-replay-99aef09d74c7f791",
+    "evt-replay-5766cec9933e9a6d",
+    "evt-replay-66758ee42adbb660",
+    "evt-replay-9f6b041fe5a16ab6",
+    "evt-replay-5e08ee7cd2e8a147",
+    "evt-replay-f32f4307f2f6bf99",
+    "evt-replay-6a8306cdee469e1a",
+    "evt-replay-19265a8e2c5ea7c1",
+    "evt-replay-d6c30e6d62a6487c",
+    "evt-replay-2a003a10fd99082e",
+    "evt-replay-39e49d200147ee0c",
+    "evt-replay-fbbcf4cc1ccc060b",
+    "evt-replay-5bd803b329a759bb",
+    "evt-replay-dc7c2823ad5a507a",
+    "evt-replay-4a94046fdf28a22e",
+    "evt-replay-a97f2aae4a3f8110",
+    "evt-replay-443ef7edfe8552f6",
+    "evt-replay-90a6eea3c23641b8",
+    "evt-replay-a1b562255a88b82d",
+    "evt-replay-3a22ec2b088c4bdd",
+    "evt-replay-2d25fa69e9a683e4",
+    "evt-replay-9ec9ae0385d64ee4",
+    "evt-replay-3e5f0be5472928d3",
+    "evt-replay-a585a510f5b3efc5",
+    "evt-replay-ef9062fddd7f1986",
+    "evt-replay-7104e3f90d0b82b2",
+    "evt-replay-27e7e8824ebb9801",
+    "evt-replay-035fbea700fe35eb",
+    "evt-replay-078bf9e27048b558",
+    "evt-replay-79f8543f61830e9e",
+    "evt-replay-d33d5d939aac94a4",
+    "evt-replay-365c0a0815f525c9",
+    "evt-replay-ac4d213538c114da",
+    "evt-replay-4a27e0e6cb700418",
+    "evt-replay-647faf30890dd025",
+    "evt-replay-3321a1f81eaa53b6",
+    "evt-replay-93e2ec40d7ef6b7c",
+    "evt-replay-bbd2a70ddc9578bd",
+    "evt-replay-9deb542dad445574",
+    "evt-replay-9ca6d3587364b074",
+    "evt-replay-1ef6ace4bcf4fd0a",
+    "evt-replay-6e7876015b85a30c",
+    "evt-replay-51dc480fe60d0b65",
+    "evt-replay-52e32a8063cabf86",
+    "evt-replay-22d1902364542d80",
+    "evt-replay-059dc23fc57a4b05",
+    "evt-replay-3da1a8ab3a3c4a7a",
+    "evt-replay-609868302553ca7d",
+    "evt-replay-7024dfb93093a70b",
+    "evt-replay-e4393f46463d19e2",
+    "evt-replay-357b47012b002162",
+    "evt-replay-bd42c708fcf6629b",
+    "evt-replay-c05cde61722e0f63",
+    "evt-replay-1889898ebed33f51",
+    "evt-replay-8fe786a393c0ab8b",
+    "evt-replay-fd85a4a25e42c142",
+    "evt-replay-29b5e0daa1d7174b",
+    "evt-replay-38ca37e5b7b6f75e",
+    "evt-replay-b0fc6837d3bbdcca",
+    "evt-replay-f765417dc519e409",
+    "evt-replay-48f554beb890135f",
+    "evt-replay-db0e278eafa0a543",
+    "evt-replay-d0f5d5f8db0d2d47",
+    "evt-replay-f40d21d63e639126",
+    "evt-replay-a4ab990f51507f41",
+    "evt-replay-4cce6e438d336a8e",
+    "evt-replay-ec336aeb303e5d0e",
+    "evt-replay-e79bfe2d5986294a",
+    "evt-replay-80555813ed129aed",
+    "evt-replay-dac45c0790919e17",
+    "evt-replay-dbe5f6f1b97f05ea",
+    "evt-replay-59c04893618f1829",
+    "evt-replay-d381585af1236618",
+    "evt-replay-638952d70c51831e",
+    "evt-replay-03d6b0c22c319609",
+    "evt-replay-9378633572f9528f",
+    "evt-replay-0d1ffc85139366a1",
+    "evt-replay-40c95a18d33a6e9d",
+    "evt-replay-2976b0167d6354a1",
+    "evt-replay-38027895a3e6dd69",
+    "evt-replay-0eff39b78f83a0c9",
+    "evt-replay-b11dfcb633925416",
+    "evt-replay-29fe1c51ca819540",
+    "evt-replay-cd6464e7f8f90fcb",
+    "evt-replay-0c7facfd9dab5ad5",
+    "evt-replay-afa957ca67fbce6e",
+    "evt-replay-7c7e4b0375e9494e",
+    "evt-replay-15663a82c8884566",
+    "evt-replay-069aedd97d76f0dc",
+    "evt-replay-edb19bd0456f97ce",
+    "evt-replay-d5f922ad164c6e4a",
+    "evt-replay-ed18f55f3d074d87"
+  ]
+}

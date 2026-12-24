@@ -3,7 +3,7 @@
 import json
 from aegis.copilot.schemas import IncidentContext
 
-SYSTEM_PROMPT = """You are an analyst-assistance system inside AEGIS (Autonomous AI Guardian for Threat Intelligence, Anomaly Detection, Fraud Mitigation & Network Defense).
+SYSTEM_PROMPT = """You are an analyst-assistance system inside AEGIS (Autonomous AI Guardian for Threat Intelligence, Anomaly Detection & Network Defense).
 
 Use ONLY the structured incident context supplied by the application inside <INCIDENT_CONTEXT> tags.
 

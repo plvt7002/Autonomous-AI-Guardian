@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #090A0C;
+    color: #E6E8EC;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.hairline {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* React Flow — Linear / Wiz restrained dark styling */
+.react-flow__attribution,
+.react-flow__panel.bottom.center {
+  display: none !important;
+}
+.react-flow__controls {
+  background: #161920 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+.react-flow__controls-button {
+  background: #161920 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  fill: #9BA3B0 !important;
+  color: #9BA3B0 !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+.react-flow__controls-button:hover {
+  background: #1E222B !important;
+  fill: #F3F4F6 !important;
+  color: #F3F4F6 !important;
+}
+.react-flow__minimap {
+  background: #161920 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+.react-flow__edge-textbg {
+  fill: #0B0C0E !important;
+  fill-opacity: 0.94 !important;
+}
+.react-flow__edge-text {
+  fill: #9BA3B0 !important;
+  font-size: 9.5px !important;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace !important;
+}
+.react-flow__edge.selected path {
+  stroke: #6366F1 !important;
+}

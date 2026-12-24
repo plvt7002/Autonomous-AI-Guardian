@@ -23,7 +23,7 @@ class IncidentContext(BaseModel):
     alert_id: str = Field(..., description="Unique alert identifier")
     event_id: Optional[str] = Field(default=None, description="Source event identifier")
     title: str = Field(..., description="Alert headline title")
-    category: str = Field(..., description="Alert category (e.g. NETWORK_INTRUSION, FRAUD_RING)")
+    category: str = Field(..., description="Alert category (e.g. NETWORK_INTRUSION, ANOMALOUS_ACCESS)")
     severity: str = Field(..., description="Normalized severity level (LOW, MEDIUM, HIGH, CRITICAL)")
     confidence_score: float = Field(..., ge=0.0, le=1.0, description="Confidence score (0.0 - 1.0)")
     status: str = Field(..., description="Alert status (NEW, ENRICHED, MITIGATED, etc.)")
@@ -52,12 +52,6 @@ class IncidentContext(BaseModel):
     soar: Dict[str, Any] = Field(
         default_factory=dict,
         description="Matched playbooks, executed/staged actions, targets, status, and approval policy",
-    )
-
-    # Fraud Syndicate Facts (for FRAUD_RING / suspicious transactions)
-    fraud: Optional[Dict[str, Any]] = Field(
-        default=None,
-        description="Syndicate cluster ID, member accounts, shared hardware/IPs, volume, and graph evidence",
     )
 
     # Hash of canonical content for deterministic caching & change invalidation

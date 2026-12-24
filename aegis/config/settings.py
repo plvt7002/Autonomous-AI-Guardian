@@ -28,10 +28,6 @@ class Settings(BaseSettings):
         description="Allowed CORS origins"
     )
 
-    # Dashboard Configuration
-    DASHBOARD_PORT: int = Field(default=8501, description="Streamlit dashboard port")
-    AEGIS_API_URL: str = Field(default="http://localhost:8000", description="AEGIS API URL for dashboard")
-
     # Data and Model Storage Paths
     DATA_RAW_DIR: str = Field(default="data/raw", description="Directory for raw CIC-IDS2017 CSV files")
     DATA_PROCESSED_DIR: str = Field(default="data/processed", description="Directory for processed Parquet datasets")
@@ -103,13 +99,6 @@ class Settings(BaseSettings):
     # SOAR Playbook Configuration (for Phase 5)
     ENABLE_SOAR_AUTO_RESPONSE: bool = Field(default=False, description="Enable automatic SOAR mitigation")
     MOCK_MITIGATION_MODE: bool = Field(default=True, description="Run SOAR mitigation actions in mock mode")
-
-    # Fraud & Graph GNN Configuration (Phase 6)
-    FRAUD_DETECTION_BACKEND: str = Field(default="auto", description="Fraud backend: 'auto', 'graphsage', or 'graph_baseline'")
-    FRAUD_RING_MIN_ACCOUNTS: int = Field(default=3, ge=2, description="Minimum interconnected accounts to qualify as a fraud ring")
-    FRAUD_RING_RISK_THRESHOLD: float = Field(default=0.65, ge=0.0, le=1.0, description="Risk score threshold for high-severity fraud ring")
-    FRAUD_GNN_HIDDEN_DIM: int = Field(default=32, description="Hidden layer dimension for GraphSAGE model")
-    FRAUD_GNN_MODEL_PATH: str = Field(default="models/fraud_graphsage.pt", description="Path to trained GraphSAGE model artifact")
 
     # LLM Cybersecurity Copilot Configuration (Phase 7)
     COPILOT_ENABLED: bool = Field(default=False, description="Enable live external LLM provider")

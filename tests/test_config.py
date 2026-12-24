@@ -9,7 +9,6 @@ def test_default_settings():
     settings = Settings()
     assert settings.APP_NAME == "AEGIS"
     assert settings.API_PORT == 8000
-    assert settings.DASHBOARD_PORT == 8501
     assert settings.MOCK_ENRICHMENT_MODE is True
     assert "sqlite" in settings.DATABASE_URL
 

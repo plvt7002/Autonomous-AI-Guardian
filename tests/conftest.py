@@ -4,7 +4,7 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from aegis.api.main import app
+from backend.main import app
 from aegis.config.settings import Settings, get_settings
 
 

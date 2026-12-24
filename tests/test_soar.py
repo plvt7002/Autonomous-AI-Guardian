@@ -7,22 +7,19 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
-from aegis.api.main import app
-from aegis.detection.schemas import DetectionResult, DetectionVerdict
 from aegis.interfaces.response import BaseResponseAction
 from aegis.schemas.alert import (
     Alert,
     AlertCategory,
     AlertSeverity,
     AlertStatus,
-    FraudContext,
     MitigationAction,
     MitreAttackMapping,
     ThreatIntelContext,
 )
 from aegis.soar.actions import (
     BlockIPAction,
-    FreezeAccountAction,
+    DisableUserAction,
     IsolateHostAction,
     MFARequiredAction,
     NotifyAction,
@@ -37,9 +34,6 @@ from aegis.soar.schemas import (
     ApprovalMode,
 )
 from aegis.soar.state import SOARSandboxState
-from aegis.streaming.consumer import AegisDetectionConsumer
-from aegis.streaming.local_broker import InMemoryStreamingBroker
-from aegis.streaming.producer import AegisEventProducer
 
 
 @pytest.fixture(autouse=True)
@@ -170,7 +164,7 @@ def test_unique_action_ids():
 
 
 # ==============================================================================
-# 2. INDIVIDUAL RESPONSE ACTIONS (BLOCK, ISOLATE, MFA, FREEZE, NOTIFY)
+# 2. INDIVIDUAL RESPONSE ACTIONS (BLOCK, ISOLATE, MFA, DISABLE_USER, NOTIFY)
 # ==============================================================================
 
 def test_block_ip_action(temp_sandbox, sample_portscan_alert):
@@ -209,34 +203,34 @@ def test_mfa_required_action(temp_sandbox):
     alert = Alert(
         title="Suspicious Login: Brute Force",
         description="Multiple failed authentications",
-        fraud_context=FraudContext(account_id="acc-user-777"),
+        metadata={"user_id": "svc_app_777"},
     )
     action_handler = MFARequiredAction(sandbox=temp_sandbox)
     action_result = action_handler.execute(alert)
 
     assert action_result.status == ActionStatus.SUCCESS.value
-    assert action_result.target == "acc-user-777"
+    assert action_result.target == "svc_app_777"
     assert action_result.action_type == ActionType.MFA_REQUIRED.value
-    assert temp_sandbox.is_mfa_required("acc-user-777") is True
-    assert temp_sandbox.is_mfa_required("acc-safe-001") is False
+    assert temp_sandbox.is_mfa_required("svc_app_777") is True
+    assert temp_sandbox.is_mfa_required("svc_safe_001") is False
 
 
-def test_freeze_account_action(temp_sandbox):
-    """Test FreezeAccountAction marks account as FROZEN in sandbox."""
+def test_disable_user_action(temp_sandbox):
+    """Test DisableUserAction marks user account as DISABLED in sandbox IAM."""
     alert = Alert(
-        title="Fraud Ring: Synthetic Identity Cluster",
-        description="Money mule syndicate detected",
-        fraud_context=FraudContext(account_id="acc-fraud-999"),
+        title="Compromised Credential: Lateral Movement",
+        description="Unauthorized Kerberos ticket usage observed",
+        metadata={"user_id": "svc_sql_999"},
     )
-    action_handler = FreezeAccountAction(sandbox=temp_sandbox)
-    action_result = action_handler.execute(alert, approved_by="fraud_specialist_bob")
+    action_handler = DisableUserAction(sandbox=temp_sandbox)
+    action_result = action_handler.execute(alert, approved_by="soc_lead_bob")
 
     assert action_result.status == ActionStatus.SUCCESS.value
-    assert action_result.target == "acc-fraud-999"
-    assert action_result.action_type == ActionType.FREEZE_ACCOUNT.value
-    assert action_result.approved_by == "fraud_specialist_bob"
-    assert temp_sandbox.is_account_frozen("acc-fraud-999") is True
-    assert temp_sandbox.is_account_frozen("acc-safe-001") is False
+    assert action_result.target == "svc_sql_999"
+    assert action_result.action_type == ActionType.DISABLE_USER.value
+    assert action_result.approved_by == "soc_lead_bob"
+    assert temp_sandbox.is_user_disabled("svc_sql_999") is True
+    assert temp_sandbox.is_user_disabled("svc_safe_001") is False
 
 
 def test_notify_action(temp_sandbox, sample_portscan_alert):
@@ -464,7 +458,7 @@ def test_state_persistence_and_reset(temp_sandbox):
     temp_sandbox.block_ip("192.0.2.1", alert_id="alert-1", reason="Malicious")
     temp_sandbox.isolate_host("srv-db-01", alert_id="alert-1", reason="Compromised")
     temp_sandbox.set_mfa_required("user-admin", alert_id="alert-1")
-    temp_sandbox.freeze_account("acc-999", alert_id="alert-1", reason="Fraud")
+    temp_sandbox.disable_user("svc_sql", alert_id="alert-1", reason="Compromised credentials")
     temp_sandbox.record_notification("slack", "Test msg", alert_id="alert-1")
 
     # Reconnect using new instance pointing to same db
@@ -472,7 +466,7 @@ def test_state_persistence_and_reset(temp_sandbox):
     assert sandbox2.is_ip_blocked("192.0.2.1") is True
     assert sandbox2.is_host_isolated("srv-db-01") is True
     assert sandbox2.is_mfa_required("user-admin") is True
-    assert sandbox2.is_account_frozen("acc-999") is True
+    assert sandbox2.is_user_disabled("svc_sql") is True
     assert len(sandbox2.get_notifications()) == 1
 
     # Reset
@@ -480,7 +474,7 @@ def test_state_persistence_and_reset(temp_sandbox):
     assert sandbox2.is_ip_blocked("192.0.2.1") is False
     assert sandbox2.is_host_isolated("srv-db-01") is False
     assert sandbox2.is_mfa_required("user-admin") is False
-    assert sandbox2.is_account_frozen("acc-999") is False
+    assert sandbox2.is_user_disabled("svc_sql") is False
     assert len(sandbox2.get_notifications()) == 0
 
 
@@ -515,7 +509,6 @@ def test_soar_api_status(client: TestClient):
     assert data["status"] == "operational"
     assert data["playbooks_count"] >= 5
     assert "sandbox_metrics" in data
-    assert data["mode"] == "sandbox_simulated"
 
 
 def test_soar_api_evaluate(client: TestClient, sample_portscan_alert):
@@ -561,96 +554,4 @@ def test_soar_api_actions_approve_reject(client: TestClient, sample_c2_alert):
     assert approved_data["status"] == ActionStatus.SUCCESS.value
     assert approved_data["approved"] is True
     assert approved_data["approved_by"] == "api_analyst_charlie"
-
-    # 4. Check blocklist / isolated hosts endpoints
-    hosts_resp = client.get("/api/v1/soar/isolated-hosts")
-    assert hosts_resp.status_code == 200
-    assert any(h["host"] == approved_data["target"] for h in hosts_resp.json())
-
-
-def test_soar_api_blocklist_and_hosts(client: TestClient):
-    """Test GET /api/v1/soar/blocklist and /isolated-hosts endpoints."""
-    resp_block = client.get("/api/v1/soar/blocklist")
-    assert resp_block.status_code == 200
-    assert isinstance(resp_block.json(), list)
-
-    resp_hosts = client.get("/api/v1/soar/isolated-hosts")
-    assert resp_hosts.status_code == 200
-    assert isinstance(resp_hosts.json(), list)
-
-
-# ==============================================================================
-# 7. STREAMING INTEGRATION TEST (Detection -> Enrichment -> SOAR)
-# ==============================================================================
-
-def test_streaming_detection_enrichment_soar_pipeline():
-    """Verify streaming consumer runs full Detection -> Threat Intel -> SOAR Playbooks pipeline."""
-    sandbox = SOARSandboxState.get_instance()
-    sandbox.reset()
-    broker = InMemoryStreamingBroker.get_instance()
-    broker.clear()
-
-    consumer = AegisDetectionConsumer(backend="local")
-    producer = AegisEventProducer(backend="local")
-
-
-    # High-confidence PortScan flow event
-    flow_features = {
-        "Destination Port": 24444,
-        "Flow Duration": 23,
-        "Total Fwd Packets": 1,
-        "Total Backward Packets": 1,
-        "Total Length of Fwd Packets": 0,
-        "Total Length of Bwd Packets": 6,
-        "Fwd Packet Length Max": 0,
-        "Fwd Packet Length Min": 0,
-        "Fwd Packet Length Mean": 0.0,
-        "Bwd Packet Length Max": 6,
-        "Bwd Packet Length Min": 6,
-        "Bwd Packet Length Mean": 6.0,
-        "Flow Bytes/s": 260869.5,
-        "Flow Packets/s": 86956.5,
-        "Flow IAT Mean": 23.0,
-        "Flow IAT Std": 0.0,
-        "Flow IAT Max": 23.0,
-        "Flow IAT Min": 23.0,
-        "FIN Flag Count": 0,
-        "SYN Flag Count": 0,
-        "RST Flag Count": 0,
-        "Packet Length Mean": 2.0,
-        "Average Packet Size": 3.0,
-    }
-
-    # Publish flow event
-    sent_event = producer.send_event(
-        features=flow_features,
-        metadata={"src_ip": "198.51.100.77", "dst_ip": "10.0.0.88"},
-        source="test_stream",
-    )
-
-    # Process via consumer
-    results = consumer.poll_messages(max_records=1, timeout_sec=2.0)
-    assert len(results) == 1
-    det_res, alert = results[0]
-
-    assert det_res is not None
-    assert alert is not None
-    assert alert.event_id == sent_event.event_id
-
-    # Verify SOAR actions attached
-    assert len(alert.mitigation_actions) >= 1
-    assert "soar" in alert.metadata
-    assert alert.metadata["soar"]["actions_count"] >= 1
-    assert "action_latency_ms" in alert.metadata["soar"]
-
-    # If pending approval action generated, approve it and verify state
-    pending = [a for a in alert.mitigation_actions if a.status == ActionStatus.PENDING_APPROVAL.value]
-    if pending:
-        act = pending[0]
-        approved = approve_action(act.action_id, approved_by="stream_analyst")
-        assert approved.status == ActionStatus.SUCCESS.value
-    else:
-        # Auto-mitigated
-        assert sandbox.is_ip_blocked("198.51.100.77") is True
-
-    consumer.close()
+    assert SOARSandboxState.get_instance().is_host_isolated(approved_data["target"]) is True

@@ -66,17 +66,6 @@ DEFAULT_PLAYBOOKS: List[SOARPlaybook] = [
         approval=ApprovalMode.ANALYST,
     ),
     SOARPlaybook(
-        id="pb-006-fraud-protection",
-        name="fraud_protection",
-        description="Analyst-approved account freeze and MFA challenge on detected fraud clusters.",
-        condition=SOARPlaybookCondition(
-            alert_category="FRAUD",
-            min_severity=65.0,
-        ),
-        actions=[ActionType.FREEZE_ACCOUNT, ActionType.MFA_REQUIRED],
-        approval=ApprovalMode.ANALYST,
-    ),
-    SOARPlaybook(
         id="pb-007-notify-only",
         name="standard_soc_notification",
         description="Informational notification for moderate-severity events without destructive intervention.",

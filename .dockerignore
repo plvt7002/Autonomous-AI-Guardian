@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.venv
+**/node_modules
+**/__pycache__
+*.py[cod]
+.pytest_cache
+data/raw
+data/*.db
+models
+round2_assets
+frontend/dist
+**/.DS_Store
+Icon*

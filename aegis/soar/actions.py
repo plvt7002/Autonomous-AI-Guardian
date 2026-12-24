@@ -40,12 +40,10 @@ def _resolve_target_host(alert: Alert) -> str:
 
 def _resolve_target_account(alert: Alert) -> str:
     """Extract account / user identifier from alert."""
-    if alert.fraud_context and alert.fraud_context.account_id:
-        return alert.fraud_context.account_id
-    if alert.metadata and alert.metadata.get("account_id"):
-        return str(alert.metadata["account_id"])
     if alert.metadata and alert.metadata.get("user_id"):
         return str(alert.metadata["user_id"])
+    if alert.metadata and alert.metadata.get("account_id"):
+        return str(alert.metadata["account_id"])
     return "user-corp-account"
 
 
@@ -190,23 +188,23 @@ class MFARequiredAction(BaseResponseAction):
         return action
 
 
-class FreezeAccountAction(BaseResponseAction):
-    """Freezes financial/identity account in sandbox store."""
+class DisableUserAction(BaseResponseAction):
+    """Disables a compromised user account in sandbox IAM store."""
 
     def __init__(self, sandbox: Optional[SOARSandboxState] = None):
-        super().__init__(name="freeze_account_action")
+        super().__init__(name="disable_user_action")
         self.sandbox = sandbox or SOARSandboxState.get_instance()
 
     def can_handle(self, alert: Alert) -> bool:
         return True
 
     def execute(self, alert: Alert, action_id: Optional[str] = None, approved_by: str = "soc_analyst") -> MitigationAction:
-        target_account = _resolve_target_account(alert)
+        target_user = _resolve_target_account(alert)
         act_id = action_id or f"act-{uuid.uuid4().hex[:12]}"
         t_start = datetime.now(timezone.utc)
         start_perf = time.perf_counter()
 
-        self.sandbox.freeze_account(target_account, alert_id=alert.id, reason=alert.title)
+        self.sandbox.disable_user(target_user, alert_id=alert.id, reason=alert.title)
 
         end_perf = time.perf_counter()
         t_end = datetime.now(timezone.utc)
@@ -216,8 +214,8 @@ class FreezeAccountAction(BaseResponseAction):
             action_id=act_id,
             alert_id=alert.id,
             event_id=alert.event_id,
-            action_type=ActionType.FREEZE_ACCOUNT.value,
-            target=target_account,
+            action_type=ActionType.DISABLE_USER.value,
+            target=target_user,
             status=ActionStatus.SUCCESS.value,
             approval_required=True,
             approved=True,
@@ -226,8 +224,8 @@ class FreezeAccountAction(BaseResponseAction):
             started_at=t_start,
             completed_at=t_end,
             latency_ms=latency_ms,
-            result=f"Account {target_account} temporarily FROZEN.",
-            details={"action_scope": "sandbox_core_banking", "account": target_account},
+            result=f"User account {target_user} DISABLED in sandbox IAM.",
+            details={"action_scope": "sandbox_iam", "user": target_user},
         )
         self.sandbox.save_action(action)
         return action

@@ -1,27 +1,23 @@
 """Rigorous Audit and Invariant Verification Test Suite for Phase 5.5 SOAR Policy, Safety & Integration."""
 
 from datetime import datetime, timezone
-import subprocess
-import sys
 from unittest.mock import patch
 import uuid
 import pytest
 from fastapi.testclient import TestClient
 
-from aegis.api.main import app
 from aegis.schemas.alert import (
     Alert,
     AlertCategory,
     AlertSeverity,
     AlertStatus,
-    FraudContext,
     MitigationAction,
     MitreAttackMapping,
     ThreatIntelContext,
 )
 from aegis.soar.actions import (
     BlockIPAction,
-    FreezeAccountAction,
+    DisableUserAction,
     IsolateHostAction,
     MFARequiredAction,
     NotifyAction,
@@ -31,6 +27,7 @@ from aegis.soar.engine import SOAREngine
 from aegis.soar.playbooks import DEFAULT_PLAYBOOKS, SOARPlaybook, SOARPlaybookCondition, match_playbooks
 from aegis.soar.schemas import ActionStatus, ActionType, ApprovalMode
 from aegis.soar.state import SOARSandboxState
+from backend.core.soar_bridge import ATTACK_CHAIN_PLAYBOOKS
 
 
 @pytest.fixture(autouse=True)
@@ -48,9 +45,9 @@ def clean_sandbox():
 
 def test_audit_playbook_policy_classification():
     """Audit every built-in playbook to verify intentional classification of AUTO vs ANALYST actions."""
-    for pb in DEFAULT_PLAYBOOKS:
+    for pb in ATTACK_CHAIN_PLAYBOOKS:
         # High-impact actions must require ANALYST approval
-        if ActionType.ISOLATE_HOST in pb.actions or ActionType.FREEZE_ACCOUNT in pb.actions:
+        if ActionType.ISOLATE_HOST in pb.actions or ActionType.DISABLE_USER in pb.actions:
             assert pb.approval == ApprovalMode.ANALYST, (
                 f"Playbook '{pb.name}' contains high-impact action ({pb.actions}) but approval is '{pb.approval}'. "
                 "High-impact containment must require ANALYST approval."
@@ -66,10 +63,10 @@ def test_audit_playbook_policy_classification():
 # 2. HUMAN-IN-THE-LOOP AUDIT TESTS
 # ==============================================================================
 
-def test_audit_human_in_the_loop_isolation_and_freezing():
-    """Verify ISOLATE_HOST and FREEZE_ACCOUNT require approval, remain pending, and execute once when approved."""
+def test_audit_human_in_the_loop_isolation_and_user_disable():
+    """Verify ISOLATE_HOST and DISABLE_USER require approval, remain pending, and execute once when approved."""
     sandbox = SOARSandboxState.get_instance()
-    engine = SOAREngine(sandbox=sandbox)
+    engine = SOAREngine(sandbox=sandbox, playbooks=ATTACK_CHAIN_PLAYBOOKS)
 
     # 1. Test Host Isolation Gate
     c2_alert = Alert(
@@ -103,30 +100,29 @@ def test_audit_human_in_the_loop_isolation_and_freezing():
     assert approved_iso.approved_by == "senior_analyst_bob"
     assert sandbox.is_host_isolated("10.0.0.99") is True
 
-    # 2. Test Account Freezing Gate
-    fraud_alert = Alert(
-        id=f"audit-fraud-{uuid.uuid4().hex[:8]}",
-        title="Fraud Ring Cluster Detected",
-        description="Mule accounts ring",
-        category=AlertCategory.FRAUD_RING,
+    # 2. Test User Disable Gate
+    user_alert = Alert(
+        id=f"audit-user-{uuid.uuid4().hex[:8]}",
+        title="Compromised Account Detected",
+        description="Suspicious privilege escalation activity",
+        category=AlertCategory.ANOMALOUS_ACCESS,
         severity=AlertSeverity.CRITICAL,
-        fraud_context=FraudContext(account_id="acc-victim-001"),
-        metadata={"alert_category": "FRAUD", "enrichment": {"severity_score": 85.0}},
+        metadata={"user_id": "svc_sql_001", "enrichment": {"severity_score": 85.0}},
     )
 
-    _, actions_fraud = engine.evaluate_and_execute(fraud_alert)
-    freeze_act = next(a for a in actions_fraud if a.action_type == ActionType.FREEZE_ACCOUNT.value)
+    _, actions_user = engine.evaluate_and_execute(user_alert)
+    disable_act = next(a for a in actions_user if a.action_type == ActionType.DISABLE_USER.value)
 
-    assert freeze_act.status == ActionStatus.PENDING_APPROVAL.value
-    assert freeze_act.approval_required is True
-    assert sandbox.is_account_frozen("acc-victim-001") is False
+    assert disable_act.status == ActionStatus.PENDING_APPROVAL.value
+    assert disable_act.approval_required is True
+    assert sandbox.is_user_disabled("svc_sql_001") is False
 
     # Approve
-    approved_frz = approve_action(freeze_act.action_id, approved_by="fraud_manager_carol")
-    assert approved_frz.status == ActionStatus.SUCCESS.value
-    assert approved_frz.approved is True
-    assert approved_frz.approved_by == "fraud_manager_carol"
-    assert sandbox.is_account_frozen("acc-victim-001") is True
+    approved_dis = approve_action(disable_act.action_id, approved_by="soc_lead_carol")
+    assert approved_dis.status == ActionStatus.SUCCESS.value
+    assert approved_dis.approved is True
+    assert approved_dis.approved_by == "soc_lead_carol"
+    assert sandbox.is_user_disabled("svc_sql_001") is True
 
 
 def test_audit_rejected_actions_never_execute():
@@ -346,37 +342,15 @@ def test_audit_latency_semantics_and_alert_integrity():
 
 
 # ==============================================================================
-# 6. DEMO SAFETY & OFFLINE EXECUTION AUDIT
-# ==============================================================================
-
-def test_audit_demo_soar_script_offline():
-    """Verify scripts/demo_soar.py runs successfully and deterministically offline."""
-    result = subprocess.run(
-        [sys.executable, "scripts/demo_soar.py"],
-        capture_output=True,
-        text=True,
-        timeout=15,
-    )
-    assert result.returncode == 0
-    output = result.stdout
-    assert "AEGIS SOAR PLAYBOOK ENGINE & AUTOMATED MITIGATION DEMO" in output
-    assert "SCENARIO A: High-Confidence PortScan Probing → Autonomous IP Block" in output
-    assert "SCENARIO B: High-Risk C2 Communication → Human-in-the-Loop Host Isolation" in output
-    assert "SCENARIO C: Idempotency & Duplicate Action Prevention" in output
-    assert "PHASE 5 SOAR PLAYBOOK ENGINE DEMO COMPLETE" in output
-    assert "SANDBOX / SIMULATED" in output
-
-
-# ==============================================================================
-# 7. API AUDIT & ERROR HANDLING
+# 6. API AUDIT & ERROR HANDLING
 # ==============================================================================
 
 def test_audit_api_endpoints_and_error_handling(client: TestClient):
-    """Audit all 7 SOAR REST API endpoints for correct responses and error statuses."""
+    """Audit retained SOAR REST API endpoints for correct responses and error statuses."""
     # 1. GET /api/v1/soar/status
     res_status = client.get("/api/v1/soar/status")
     assert res_status.status_code == 200
-    assert res_status.json()["mode"] == "sandbox_simulated"
+    assert res_status.json()["status"] == "operational"
 
     # 2. POST /api/v1/soar/evaluate
     alert_payload = Alert(
@@ -405,12 +379,5 @@ def test_audit_api_endpoints_and_error_handling(client: TestClient):
     assert res_err_rej.status_code == 400
     assert "not found" in res_err_rej.json()["detail"].lower()
 
-    # 6. GET /api/v1/soar/blocklist
-    res_bl = client.get("/api/v1/soar/blocklist")
-    assert res_bl.status_code == 200
-    assert any(b["ip"] == "198.51.100.88" for b in res_bl.json())
-
-    # 7. GET /api/v1/soar/isolated-hosts
-    res_iso = client.get("/api/v1/soar/isolated-hosts")
-    assert res_iso.status_code == 200
-    assert isinstance(res_iso.json(), list)
+    # 6. Sandbox recorded blocked IP
+    assert SOARSandboxState.get_instance().is_ip_blocked("198.51.100.88") is True

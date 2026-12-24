@@ -25,14 +25,14 @@ class ActionType(str, Enum):
     BLOCK_IP = "BLOCK_IP"
     ISOLATE_HOST = "ISOLATE_HOST"
     MFA_REQUIRED = "MFA_REQUIRED"
-    FREEZE_ACCOUNT = "FREEZE_ACCOUNT"
+    DISABLE_USER = "DISABLE_USER"
     NOTIFY = "NOTIFY"
 
 
 class ApprovalMode(str, Enum):
     """Playbook execution approval policy."""
     AUTO = "auto"          # Autonomous execution for low-impact reversible actions (e.g. block IP, notify)
-    ANALYST = "analyst"    # Human-in-the-loop analyst approval required for high-impact actions (e.g. isolate host, freeze account)
+    ANALYST = "analyst"    # Human-in-the-loop analyst approval required for high-impact actions (e.g. isolate host, disable user)
 
 
 class SOARPlaybookCondition(BaseModel):
@@ -40,7 +40,7 @@ class SOARPlaybookCondition(BaseModel):
     attack_type: Optional[str] = Field(default=None, description="Exact or substring attack name match")
     technique_id: Optional[str] = Field(default=None, description="MITRE ATT&CK technique ID e.g. T1046, T1071")
     tactic_id: Optional[str] = Field(default=None, description="MITRE ATT&CK tactic ID e.g. TA0007, TA0040")
-    alert_category: Optional[str] = Field(default=None, description="Alert category e.g. NETWORK_INTRUSION, FRAUD_RING")
+    alert_category: Optional[str] = Field(default=None, description="Alert category e.g. NETWORK_INTRUSION, ANOMALOUS_ACCESS")
     min_confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="Minimum detection confidence")
     min_severity: Optional[float] = Field(default=None, ge=0.0, le=100.0, description="Minimum composite severity score (0-100)")
     min_anomaly_score: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="Minimum behavioral anomaly score")

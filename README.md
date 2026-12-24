@@ -1,258 +1,216 @@
-# 🛡️ AEGIS — Autonomous AI Guardian
+# TRACE — Telemetry Reconstruction & Autonomous Correlation Engine
 
-> **Autonomous AI Guardian for Threat Intelligence, Anomaly Detection, Fraud Mitigation & Network Defense**  
-> *An end-to-end, offline-first cybersecurity & fraud-defense platform combining supervised ML, deep anomaly detection, MITRE ATT&CK enrichment, SOAR automation, GraphSAGE fraud-ring discovery, and an evidence-bounded AI Analyst Copilot.*
-
----
-
-## 🌟 Why AEGIS?
-
-Modern Security Operations Centers (SOCs) struggle with alert fatigue, disconnected tooling, and slow manual triage across network intrusions and financial fraud. **AEGIS** unifies the entire detection-to-response lifecycle in a single modular Python platform:
-
-1. **Real-Time Telemetry Streaming** — Dual-mode ingestion via Apache Kafka (KRaft) or a zero-dependency in-process local broker fallback.
-2. **Hybrid Dual-Path Detection** — Combines a **Supervised Classifier** (with SHAP feature explainability) for known attacks and an **Isolation Forest + PyTorch Autoencoder** ensemble for zero-day / behavioral anomalies.
-3. **Threat Intelligence & MITRE ATT&CK Enrichment** — Enriches alerts with SQLite-cached IOC reputation, optional AlienVault OTX lookups, MITRE ATT&CK Enterprise Matrix mappings, and a transparent 0–100 composite severity score.
-4. **SOAR Playbook Engine (Safe Sandbox)** — Evaluates deterministic playbooks to execute reversible auto-mitigations (`BLOCK_IP`, `MFA_REQUIRED`, `NOTIFY`) and gate high-impact actions (`ISOLATE_HOST`, `FREEZE_ACCOUNT`) behind human-in-the-loop analyst approval.
-5. **Graph Neural Network Fraud-Ring Detection** — Models accounts, devices, cards, IPs, and merchants as a heterogeneous graph scored by a **PyTorch Geometric GraphSAGE** model (with a deterministic NetworkX baseline fallback) to uncover coordinated money-mule syndicates.
-6. **Evidence-Bounded AI Analyst Copilot** — Synthesizes structured incident reports grounded strictly in verified alert, MITRE, SOAR, and fraud-graph context (with offline template, mock, and OpenAI-compatible HTTP LLM providers).
-7. **Interactive SOC Dashboard & REST API** — FastAPI backend (`/docs`) and Streamlit operations dashboard (`:8501`) with an orchestrated 10-step end-to-end demo.
+**TRACE** (Telemetry Reconstruction & Autonomous Correlation Engine) is a multi-source Security Operations Center (SOC) alert correlation and attack-path reconstruction platform built on **FastAPI**, **NetworkX**, and **React** (`@xyflow/react`). It ingests heterogeneous firewall, authentication, DNS, and endpoint telemetry into a unified schema, collapses alert storms via entity-aware deduplication, maps events onto the MITRE ATT&CK kill chain, reconstructs causal directed acyclic attack graphs (DAGs), generates evidence-bounded incident narratives, and stages human-approvable SOAR containment playbooks.
 
 ---
 
-## 📌 Architecture Overview
+## Core Capabilities
 
-```
-[ Network Flows / Financial Transactions ]
-              ↓
-  [ Ingest / Replay Producer ]
-              ↓
-[ Kafka Topic: aegis.events ]  (or Local In-Memory Broker Fallback)
-              ↓
-  [ AEGIS Detection Consumer ]
-      ├── Path A: Supervised Classifier + SHAP (Known Attacks)
-      └── Path B: Isolation Forest + PyTorch Autoencoder (Behavioral Anomalies)
-              ↓
-    [ Unified Decision Engine ] ──► [ Fraud Service: GraphSAGE GNN / NetworkX ]
-              ↓
-[ Kafka Topic: aegis.alerts ]
-              ↓
-[ Threat Intel & MITRE ATT&CK Enricher ] (SQLite Cache + Optional OTX)
-              ↓
-[ SOAR Playbook Engine ] (Auto-Mitigation + Analyst Approval Gate → SQLite Sandbox)
-              ↓
-[ AI Analyst Copilot ] (Evidence-Bounded Incident Reports)
-              ↓
-[ FastAPI REST API + Streamlit SOC Dashboard ]
-```
+- **Multi-Source Telemetry Normalization (`backend/ingestion/`, `backend/parsers/`)**  
+  Normalizes raw CSV, JSON, and JSONL logs across four telemetry sources — `firewall`, `auth`, `dns`, and `endpoint` — into a strict `NormalizedSecurityEvent` schema with parsers for CIC-IDS2017, UNSW-NB15, OTRF Mordor (Sysmon / Windows Security), and pre-normalized JSONL streams.
+- **Entity-Aware Deduplication & Noise Suppression (`backend/core/clustering.py`)**  
+  Two-stage sliding-window clustering (`window_seconds=300`, `entity_window_seconds=900` by default) merges repetitive alerts into deterministic SHA-256 `AlertCluster` objects, preserves all underlying `event_id` references, elevates cluster severity to the maximum observed level, and suppresses routine `LOW`/`MEDIUM` scanner/benign signatures while preserving entity-linked `LOW` telemetry.
+- **MITRE ATT&CK Kill-Chain Mapping (`aegis/intelligence/attack_mapping.py`)**  
+  Maps alerts and telemetry signatures to MITRE ATT&CK tactics and techniques (Enterprise Matrix v14.1) and orders them across seven normalized cyber kill-chain stages:
+  1. Reconnaissance / Discovery
+  2. Initial Access / Execution
+  3. Command and Control
+  4. Credential Access
+  5. Lateral Movement
+  6. Persistence / Defense Evasion
+  7. Collection / Exfiltration / Impact
+- **Causal DAG Attack-Path Reconstruction (`backend/core/attack_graph.py`)**  
+  Builds a valid directed acyclic graph (`networkx.DiGraph`) linking correlated signal clusters strictly by temporal ordering, entity pivots (shared IPs, hosts, users, or processes), and kill-chain stage progression. Outputs React Flow JSON (`nodes`, `edges`, `timeline`, and `root_cause_summary`). No synthetic fallback edges are fabricated when source data omits IP or host entities.
+- **Evidence-Bounded Copilot Narrative Synthesis (`backend/core/copilot_bridge.py`, `aegis/copilot/`)**  
+  Explicitly discloses which narrative provider generated the summary:
+  - `HttpLLMProvider`: activated only when a valid `COPILOT_API_KEY` or `OPENAI_API_KEY` is configured in `.env`.
+  - `OfflineTemplateProvider`: deterministic offline fallback used whenever no key is configured, when upstream requests fail, or when LLM output fails evidence-bounded guardrails.
+- **Human-Approvable SOAR Containment (`backend/core/soar_bridge.py`, `aegis/soar/`)**  
+  Translates reconstructed attack-chain entities into sandboxed containment playbooks supporting:
+  - `BLOCK_IP` — perimeter block on attacker / exfiltration IPs (automated)
+  - `ISOLATE_HOST` — isolate compromised internal hosts (analyst approval required)
+  - `DISABLE_USER` — disable compromised accounts (analyst approval required)
+  - `MFA_REQUIRED` — enforce MFA step-up on impacted accounts (automated)
+  - `NOTIFY` — analyst notification action
 
 ---
 
-## 📁 Project Structure
+## System Architecture
 
-```
-Autonomous-AI-Guardian/
-├── aegis/                          # Core AEGIS Python package
-│   ├── api/                        # FastAPI web server
-│   │   ├── routes/
-│   │   │   ├── health.py           # /health, /status, /api/v1/health
-│   │   │   ├── alerts.py           # /api/v1/alerts (CRUD & listing)
-│   │   │   ├── detection.py        # /api/v1/detection (predict, predict-alert, batch)
-│   │   │   ├── streaming.py        # /api/v1/streaming (status, publish-event)
-│   │   │   ├── intelligence.py     # /api/v1/intelligence (status, enrich, ioc)
-│   │   │   ├── soar.py             # /api/v1/soar (evaluate, actions, approve/reject, blocklist)
-│   │   │   ├── fraud.py            # /api/v1/fraud (analyze, rings, graph, accounts)
-│   │   │   └── copilot.py          # /api/v1/copilot (status, investigate, reports)
-│   │   └── main.py                 # Application factory & lifespan
-│   ├── config/                     # Settings (.env) & structured logging
-│   ├── copilot/                    # AI Analyst Copilot (context, guardrails, providers, SQLite cache)
-│   ├── detection/                  # Preprocessing, supervised ML + SHAP, IsolationForest + Autoencoder
-│   ├── fraud/                      # Heterogeneous EntityGraph, GraphSAGE GNN, ring discovery
-│   ├── intelligence/               # IOC extraction, SQLite cache, AlienVault OTX, MITRE ATT&CK, severity
-│   ├── interfaces/                 # Abstract base classes (BaseDetector, BaseEnricher, BaseResponseAction)
-│   ├── schemas/                    # Pydantic schemas (Alert, MITRE, SOAR)
-│   ├── soar/                       # Playbooks, approval workflow, sandboxed actions & SQLite state
-│   └── streaming/                  # Kafka + Local in-memory broker, producer, consumer, serializers
-├── dashboard/                      # Streamlit SOC Dashboard & demo orchestrator
-│   ├── app.py                      # Main Streamlit UI
-│   ├── api_client.py               # FastAPI client wrapper
-│   ├── demo_runner.py              # 10-step end-to-end hackathon demo orchestrator
-│   └── graph_viz.py                # Interactive fraud-ring graph visualization
-├── data/                           # Processed Parquet splits & demo JSON datasets
-│   ├── processed/                  # CIC-IDS2017 train/val/test Parquet files
-│   ├── real_demo_flows.json        # Sample network flows for live demo
-│   └── synthetic_fraud_transactions.json
-├── models/                         # Pre-trained ML/DL weights, scalers & metrics
-│   └── real_cicids2017/            # Models trained on CIC-IDS2017
-├── round2_assets/screenshots/      # Dashboard & architecture screenshots
-├── scripts/                        # Training, data prep, streaming & demo CLIs
-├── tests/                          # Automated pytest suite across all modules
-├── Dockerfile.api                  # Container image for FastAPI service
-├── Dockerfile.dashboard            # Container image for Streamlit dashboard
-├── docker-compose.yml              # Multi-service stack (Kafka KRaft + API + Dashboard)
-├── requirements.txt
-└── .env.example
+```mermaid
+flowchart LR
+    subgraph Sources["Telemetry Sources"]
+        S1["Firewall / NetFlow (CIC-IDS2017, UNSW-NB15)"]
+        S2["Auth & Endpoint (OTRF Mordor JSON)"]
+        S3["Multi-Source Replay / Custom Upload"]
+    end
+
+    subgraph Backend["FastAPI Correlation Backend (backend.main:app)"]
+        ING["Ingestion & Parsers (NormalizedSecurityEvent)"]
+        CL["Entity-Aware Clustering (backend/core/clustering.py)"]
+        MIT["MITRE ATT&CK Mapper (Stages 1-7)"]
+        DAG["NetworkX Causal DAG (backend/core/attack_graph.py)"]
+        COP["Copilot Bridge (HttpLLMProvider / OfflineTemplateProvider)"]
+        SOAR["SOAR Engine (BLOCK_IP, ISOLATE_HOST, DISABLE_USER, MFA_REQUIRED, NOTIFY)"]
+    end
+
+    subgraph UI["React SOC Workbench (@xyflow/react)"]
+        GRAPH["Attack Graph Canvas"]
+        TIME["Timeline & Narrative Panel"]
+        PLAY["SOAR Approval Panel"]
+        MET["Validation Metrics Tab"]
+    end
+
+    S1 --> ING
+    S2 --> ING
+    S3 --> ING
+    ING --> CL
+    CL --> MIT
+    MIT --> DAG
+    DAG --> COP
+    DAG --> SOAR
+    DAG --> GRAPH
+    COP --> TIME
+    SOAR --> PLAY
+    CL --> MET
+    DAG --> MET
 ```
 
 ---
 
-## ⚡ Quickstart
+## Quickstart
 
-### 1. Prerequisites
-- **Python 3.10+** (tested on Python 3.13)
-- **pip** (and optionally **Docker** for Kafka / containerized deployment)
+### Option 1: Local Development
 
-### 2. Installation
-```bash
-# Clone the repository
-git clone https://github.com/plvt7002/Autonomous-AI-Guardian.git
-cd Autonomous-AI-Guardian
-
-# Create and activate virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure environment variables
-cp .env.example .env
-```
-
-### 3. Run the Full 10-Step End-to-End Demo
-Run the master demonstration script to see normal telemetry, PortScan detection, MITRE enrichment, autonomous IP blocking, zero-day anomaly detection, human-in-the-loop host isolation, GraphSAGE fraud-ring discovery, account freeze approval, and AI Copilot report generation:
-```bash
-python scripts/run_full_demo.py
-```
-
-### 4. Launch the API & SOC Dashboard
-```bash
-# Start both FastAPI (:8000) and Streamlit (:8501)
-./scripts/run_dev.sh all
-```
-Or run them individually:
-```bash
-# FastAPI server (Swagger UI at http://localhost:8000/docs)
-python -m uvicorn aegis.api.main:app --host 0.0.0.0 --port 8000 --reload
-
-# Streamlit SOC Dashboard (http://localhost:8501)
-python -m streamlit run dashboard/app.py --server.port 8501
-```
-
-### 5. Docker Compose (Optional: Kafka + API + Dashboard)
-```bash
-docker compose up -d
-```
-
----
-
-## 🔍 Core Subsystems
-
-### 1. Real-Time Streaming Pipeline (`aegis/streaming/`)
-AEGIS supports both **Apache Kafka (KRaft)** and a **Local In-Memory Broker** fallback so the entire pipeline runs seamlessly with zero external services during development:
-
-| Backend | Scope | Use Case |
-| :--- | :--- | :--- |
-| **`local` (`InMemoryStreamingBroker`)** | Single Python process | Fast deterministic tests & local E2E demos |
-| **`kafka` (Apache Kafka / KRaft)** | Multi-process / distributed | Containerized microservices (`localhost:9092`) |
+Start the FastAPI backend (port `8000`):
 
 ```bash
-# Local in-process streaming demo (Benign -> PortScan -> Anomaly)
-python scripts/run_stream_demo.py --local
-
-# Replay events into local consumer
-python scripts/replay_events.py --count 50 --rate 20 --backend local --consume
-
-# Kafka streaming (requires Docker / Kafka broker)
-docker compose up -d kafka
-python scripts/run_stream_demo.py --kafka
+./scripts/run_dev.sh api
 ```
 
----
-
-### 2. Multi-Stage Detection Engine (`aegis/detection/`)
-- **Supervised Path**: Trained classifier (`supervised_classifier.joblib`) with **SHAP** feature explanations for known intrusion families.
-- **Anomaly Path**: `StandardScaler` + **Isolation Forest** + **PyTorch Autoencoder** trained on benign traffic to catch previously unseen behavioral deviations.
-- **Dataset Note**: Processed Parquet splits and pre-trained models are included in `data/processed/` and `models/`. Raw CIC-IDS2017 CSVs (`data/raw/`) are excluded from Git due to GitHub's 100 MB file limit; to retrain from raw CSVs, place them in `data/raw/` and run:
-  ```bash
-  python scripts/prepare_cicids2017.py
-  python scripts/train_detection_models.py
-  ```
-
----
-
-### 3. Threat Intelligence & MITRE ATT&CK Enrichment (`aegis/intelligence/`)
-Enriches detection alerts with indicator reputation, MITRE ATT&CK Enterprise Matrix techniques, and a deterministic `0–100` severity score:
-- **Offline-First Cache**: SQLite-backed IOC cache (`data/ioc_cache.db`) with pre-seeded synthetic benchmark indicators (`LOCAL_DEMO_INTELLIGENCE`).
-- **Optional Live Intel**: Queries **AlienVault OTX** when `OTX_ENABLED=True` and `OTX_API_KEY` is configured (RFC 1918 / loopback / link-local IPs are never sent externally by default).
-- **MITRE Mappings**: Maps detections to verified techniques such as `T1046` (PortScan), `T1110` (Brute Force), `T1498` (Network DoS), `T1190` (Web Attack), `T1071` (C2 Beaconing), and `T1572` (Protocol Tunneling).
-- **Severity Formula**:
-  $$\text{Score} = \text{Base} + \text{Confidence Bonus} + \text{Anomaly Bonus} + \text{Threat Intel Bonus} + \text{MITRE Bonus}$$
-  Tiers: `0–24.9` **LOW**, `25–49.9` **MEDIUM**, `50–74.9` **HIGH**, `75–100` **CRITICAL**.
+In a second terminal, start the React workbench (Vite dev server on port `5173`):
 
 ```bash
-python scripts/demo_intelligence.py
+npm --prefix frontend run dev
 ```
 
----
+- **SOC Workbench UI:** `http://localhost:5173`
+- **FastAPI Interactive Docs:** `http://localhost:8000/docs`
+- **Health Check:** `http://localhost:8000/health`
 
-### 4. SOAR Playbook Engine (`aegis/soar/`)
-Evaluates enriched alerts against deterministic playbooks and executes mitigations inside a safe SQLite sandbox (`data/soar_sandbox.db`) without modifying host OS firewall rules:
+### Option 2: Docker Compose
 
-| Action | Approval Mode | Purpose |
-| :--- | :--- | :--- |
-| `BLOCK_IP` | **AUTO** | Adds malicious source IPs to the sandbox blocklist |
-| `NOTIFY` | **AUTO** | Dispatches alert metadata to the SOC notification log |
-| `MFA_REQUIRED` | **AUTO** | Triggers step-up MFA challenge on suspicious accounts |
-| `ISOLATE_HOST` | **ANALYST** | High-impact host containment requiring human approval |
-| `FREEZE_ACCOUNT` | **ANALYST** | High-impact financial/user freeze requiring specialist approval |
+Build and start both the FastAPI backend and the Nginx-served React frontend with one command:
 
 ```bash
-python scripts/demo_soar.py
+docker compose up --build
 ```
 
+- **SOC Workbench UI:** `http://localhost:3000`
+- **FastAPI Interactive Docs:** `http://localhost:8000/docs`
+- **Health Check:** `http://localhost:8000/health`
+
 ---
 
-### 5. Fraud Ring Detection & GraphSAGE GNN (`aegis/fraud/`)
-Detects coordinated money-mule rings across **Accounts, Devices, Cards, IPs, and Merchants**:
-- **Primary**: 2-layer **PyTorch Geometric GraphSAGE** (`SAGEConv` → `ReLU` → `Dropout` → `SAGEConv` → `Sigmoid`).
-- **Fallback**: Deterministic **NetworkX** graph baseline weighing shared device density, IP colocation, merchant fan-out, and transaction velocity.
+## Datasets & Provenance Disclosure
 
-```bash
-python scripts/generate_fraud_demo_data.py
-python scripts/train_fraud_gnn.py
-python scripts/demo_fraud.py
+Every benchmark preset in the workbench and CLI harness is explicitly labeled as **real** or **simulated**:
+
+| Dataset | Preset ID | Provenance | Source & Notes |
+| :--- | :--- | :---: | :--- |
+| **CIC-IDS2017** | `cicids2017` | `real` | Canadian Institute for Cybersecurity, University of New Brunswick. Balanced deterministic slice across 7 official capture CSVs in `data/raw/`. **Standard 79-column exports omit IP and host columns**, so entity-based graph pivoting cannot form edges without inventing links. |
+| **UNSW-NB15** | `unsw_nb15` | `real` | UNSW Canberra Cyber. Official `UNSW_NB15_testing-set.csv` in `data/raw/`. **Standard 45-column split omits source/destination IP and host columns** (`is_sm_ips_ports` is a boolean flag, not an IP address). |
+| **OTRF Mordor / Security Datasets** | `mordor_real` | `real` | Real `mordor_covenant_smb_CreateRequest.json` Sysmon & Windows Security JSON capture in `data/raw/`. Contains host, user, and IP telemetry enabling causal edge reconstruction. |
+| **Multi-Source APT Replay** | `mordor_apt` | `simulated` | Synthetic 5,395-event multi-stage intrusion burst (`data/replay/multistage_attack_burst.jsonl`, ground truth in `data/replay/multistage_attack_ground_truth.json`, deterministic seed `2026`). Covers 125 campaign events across 7 kill-chain stages mixed with 5,270 background noise events. |
+
+---
+
+## Benchmark Evaluation
+
+Numbers below are reproduced verbatim from `.venv/bin/python evaluate.py --include-simulated` (with default `--benign-limit 2000 --per-attack-limit 150`, `window_seconds=300`, `entity_window_seconds=900`):
+
+| Dataset | Provenance | Raw Alerts | Clustered Incidents | Alert Compression Ratio | Stage Recall (GT) / Preservation | MITRE Mapping Agreement (Rule-Aligned) | Correlation Runtime (ms) |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CIC-IDS2017 Balanced Multi-Attack Slice (7 CSVs) | real | 3713 | 28 (14 sig / 14 noise) | 132.61x (99.25%) | 100.00% (6/6 preserv.) | 100.00% (1718/1718) | 4.716 |
+| UNSW-NB15 Real CSV (UNSW_NB15_testing-set.csv) | real | 3244 | 17 (14 sig / 3 noise) | 190.82x (99.48%) | 100.00% (5/5 preserv.) | 100.00% (1244/1244) | 4.506 |
+| OTRF Mordor Real Capture (mordor_covenant_smb_CreateRequest.json) | real | 506 | 32 (32 sig / 0 noise) | 15.81x (93.68%) | 100.00% (4/4 preserv.) | 100.00% (419/419) | 2.169 |
+| Multi-Source APT Replay (Simulated) | simulated | 5395 | 104 (88 sig / 16 noise) | 51.88x (98.07%) | 100.00% (7/7 GT recall) | 100.00% (1704/1704) | 22.900 |
+
+### Graph Topology & Data Notes
+| Dataset | Nodes | Edges | Valid DAG | Detected Stages | Notes |
+| :--- | ---: | ---: | :---: | :--- | :--- |
+| CIC-IDS2017 Balanced Multi-Attack Slice (7 CSVs) | 14 | 0 | Yes | [1, 2, 3, 4, 5, 7] | No IP columns in source CSV; No host column in source CSV |
+| UNSW-NB15 Real CSV (UNSW_NB15_testing-set.csv) | 14 | 0 | Yes | [1, 2, 5, 6, 7] | No IP columns in source CSV; No host column in source CSV |
+| OTRF Mordor Real Capture (mordor_covenant_smb_CreateRequest.json) | 32 | 53 | Yes | [3, 4, 5, 6] | OK |
+| Multi-Source APT Replay (Simulated) | 88 | 156 | Yes | [1, 2, 3, 4, 5, 6, 7] | OK |
+
+### Honest Known Gaps & Methodological Notes
+
+- **IP-less CSV exports are NetFlow clustering & MITRE benchmarks (0 edges):** Standard 79-column CIC-IDS2017 and 45-column UNSW-NB15 CSV splits omit source/destination IP and host identifiers. Rather than synthesizing fake entity links or ungrounded temporal edges, `build_attack_graph` reports `0` edges on those datasets while still producing clustered stage nodes and valid DAGs. Real host/network telemetry with entity identifiers (such as OTRF Mordor JSON: 32 nodes, 53 edges) and the simulated multi-source APT replay (88 nodes, 156 edges) provide connected causal paths and SOAR containment actions.
+- **MITRE Mapping Agreement (Rule-Aligned) scope:** Deterministic parser-to-mapper ATT&CK Enterprise v14.1 validation comparing `map_event_to_mitre()` against parser label maps (not an independent human-annotated technique corpus). Similarly, **Stage Recall (GT)** is computed against the external `data/replay/multistage_attack_ground_truth.json` file only for `multistage_replay`, while real public datasets without an external campaign ground-truth file are reported explicitly as **Stage Preservation Rate** (`preserv.`).
+
+---
+
+## API Endpoints (`backend.main:app`)
+
+| Method | Path | Description |
+| :---: | :--- | :--- |
+| `GET` | `/` | Backend root metadata and documentation links |
+| `GET` | `/health` | Health check and ingested event count (also mounted at `/api/v1/health`) |
+| `POST` | `/api/ingest` | Ingest normalized events, dataset preset (`mordor_apt`, `mordor_real`, `cicids2017`, `unsw_nb15`), or local file and run full correlation + DAG + SOAR pipeline |
+| `POST` | `/api/ingest/upload` | Upload custom JSON, JSONL, or CSV telemetry with automatic or explicit parser selection |
+| `GET` | `/api/attack-graph` | Retrieve reconstructed causal attack graph (React Flow JSON), timeline, root-cause narrative, and staged playbook actions |
+| `POST` | `/api/playbook/approve` | Approve or reject a pending SOAR containment action (`action_id`, `approved_by`, `decision`, `reason`) |
+| `GET` | `/api/metrics` | Validation metrics: alert compression, attack-stage recall, MITRE mapping accuracy, runtime breakdown, and SOAR containment counts |
+| `GET` | `/api/v1/events` | Query normalized events (`source_type`, `severity`, `mitre_technique`, `host`, `user`, `limit`, `offset`) |
+| `GET` | `/api/v1/events/stats` | Aggregated statistics over the normalized event store |
+| `POST` | `/api/v1/events/ingest` | Push a list of pre-normalized `NormalizedSecurityEvent` records |
+| `POST` | `/api/v1/ingest/{parser_name}` | Parse and ingest a local file via `cicids2017`, `unsw_nb15`, or `mordor` parser |
+| `POST` | `/api/v1/replay/load` | Load the bundled multi-stage replay JSONL dataset |
+| `DELETE` | `/api/v1/events` | Clear the in-memory normalized event store |
+| `GET` | `/api/v1/mitre/catalog` | Return the retained MITRE ATT&CK catalog |
+| `POST` | `/api/v1/mitre/map` | Map an attack type/verdict/features payload to MITRE ATT&CK techniques |
+| `GET` | `/api/v1/soar/status` | SOAR engine status, active playbooks, and sandbox containment counts |
+| `POST` | `/api/v1/soar/evaluate` | Evaluate SOAR playbooks against an alert |
+| `GET` | `/api/v1/soar/actions` | List logged SOAR mitigation actions (filterable by `status`) |
+| `POST` | `/api/v1/soar/actions/{action_id}/approve` | Approve a pending SOAR action |
+| `POST` | `/api/v1/soar/actions/{action_id}/reject` | Reject a pending SOAR action |
+| `GET` | `/api/v1/copilot/status` | Active Copilot provider (`HttpLLMProvider` vs `OfflineTemplateProvider`) and disclosure |
+| `POST` | `/api/v1/copilot/summarize` | Generate an evidence-bounded incident narrative for an alert |
+
+---
+
+## Copilot Configuration (`.env`)
+
+By default, TRACE runs offline using `OfflineTemplateProvider`. To enable live LLM summarization via `HttpLLMProvider`, configure either `COPILOT_API_KEY` or `OPENAI_API_KEY` in `.env` (placeholder values such as `mock` or `sk-placeholder` are ignored automatically):
+
+```env
+COPILOT_API_KEY=your-real-api-key
+# or OPENAI_API_KEY=your-real-api-key
+COPILOT_MODEL=gpt-4o-mini
+COPILOT_API_URL=https://api.openai.com/v1/chat/completions
+COPILOT_TIMEOUT_SECONDS=10.0
 ```
 
+If an upstream LLM call fails or its output fails guardrail validation, the bridge falls back to `OfflineTemplateProvider` and records the fallback reason in the API response's `disclosure` field.
+
 ---
 
-### 6. AI Analyst Copilot (`aegis/copilot/`)
-Generates structured, evidence-bounded incident reports (`IncidentReport`) from verified alert, MITRE, SOAR, and fraud-graph context, cached in SQLite (`data/copilot_reports.db`):
-- Supports `OfflineTemplateProvider` (zero external API keys required), `MockLLMProvider`, and `HttpLLMProvider` (OpenAI-compatible endpoints via `COPILOT_ENABLED=True`).
+## Testing & Verification
 
 ```bash
-python scripts/demo_copilot.py
-```
+# Run unit and integration test suite
+.venv/bin/python -m pytest -v
 
----
+# Benchmark real public datasets (CIC-IDS2017, UNSW-NB15, OTRF Mordor)
+.venv/bin/python evaluate.py
 
-## 🌐 Key API Endpoints
+# Include the simulated 5,395-event multi-source APT replay
+.venv/bin/python evaluate.py --include-simulated
 
-| Domain | Endpoints |
-| :--- | :--- |
-| **Health & Alerts** | `GET /health`, `GET /api/v1/alerts` |
-| **Detection** | `POST /api/v1/detection/predict`, `POST /api/v1/detection/predict-alert` |
-| **Streaming** | `GET /api/v1/streaming/status`, `POST /api/v1/streaming/publish-event` |
-| **Intelligence** | `GET /api/v1/intelligence/status`, `POST /api/v1/intelligence/enrich` |
-| **SOAR** | `GET /api/v1/soar/status`, `POST /api/v1/soar/evaluate`, `GET /api/v1/soar/actions`, `POST /api/v1/soar/actions/{id}/approve`, `POST /api/v1/soar/actions/{id}/reject`, `GET /api/v1/soar/blocklist`, `GET /api/v1/soar/isolated-hosts` |
-| **Fraud** | `GET /api/v1/fraud/status`, `POST /api/v1/fraud/analyze`, `GET /api/v1/fraud/rings`, `GET /api/v1/fraud/graph`, `GET /api/v1/fraud/accounts/{account_id}` |
-| **Copilot** | `GET /api/v1/copilot/status`, `POST /api/v1/copilot/investigate` |
+# Export JSON or both Markdown + JSON
+.venv/bin/python evaluate.py --include-simulated --format both --output eval_report.md
 
----
-
-## 🧪 Automated Tests
-
-The `tests/` directory contains 22 test modules covering preprocessing, supervised classification, autoencoder anomaly detection, inference, streaming, threat intelligence, MITRE mapping, SOAR playbooks & approvals, fraud graph & GNN, AI Copilot, API routes, and dashboard orchestration.
-
-```bash
-pytest -v
+# Build the React frontend bundle
+npm --prefix frontend run build
 ```

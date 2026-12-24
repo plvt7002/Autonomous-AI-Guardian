@@ -80,11 +80,11 @@ class SOARSandboxState:
             )
             conn.execute(
                 """
-                CREATE TABLE IF NOT EXISTS frozen_accounts (
-                    account_id TEXT PRIMARY KEY,
+                CREATE TABLE IF NOT EXISTS disabled_users (
+                    user_id TEXT PRIMARY KEY,
                     alert_id TEXT,
                     reason TEXT,
-                    frozen_at TEXT NOT NULL
+                    disabled_at TEXT NOT NULL
                 )
                 """
             )
@@ -217,23 +217,23 @@ class SOARSandboxState:
             )
             conn.commit()
 
-    def is_account_frozen(self, account: str) -> bool:
-        """Check if an account is marked FROZEN."""
+    def is_user_disabled(self, user_id: str) -> bool:
+        """Check if a user account is marked DISABLED."""
         with self._db_lock, self._get_connection() as conn:
-            cursor = conn.execute("SELECT 1 FROM frozen_accounts WHERE account_id = ?", (account.strip(),))
+            cursor = conn.execute("SELECT 1 FROM disabled_users WHERE user_id = ?", (user_id.strip(),))
             return cursor.fetchone() is not None
 
-    def freeze_account(self, account: str, alert_id: Optional[str] = None, reason: str = "") -> None:
-        """Mark an account as FROZEN."""
+    def disable_user(self, user_id: str, alert_id: Optional[str] = None, reason: str = "") -> None:
+        """Mark a user account as DISABLED."""
         now = datetime.now(timezone.utc).isoformat()
         with self._db_lock, self._get_connection() as conn:
             conn.execute(
                 """
-                INSERT INTO frozen_accounts (account_id, alert_id, reason, frozen_at)
+                INSERT INTO disabled_users (user_id, alert_id, reason, disabled_at)
                 VALUES (?, ?, ?, ?)
-                ON CONFLICT(account_id) DO UPDATE SET alert_id=excluded.alert_id, reason=excluded.reason, frozen_at=excluded.frozen_at
+                ON CONFLICT(user_id) DO UPDATE SET alert_id=excluded.alert_id, reason=excluded.reason, disabled_at=excluded.disabled_at
                 """,
-                (account.strip(), alert_id, reason, now),
+                (user_id.strip(), alert_id, reason, now),
             )
             conn.commit()
 
@@ -243,10 +243,10 @@ class SOARSandboxState:
             cursor = conn.execute("SELECT * FROM mfa_required_accounts ORDER BY flagged_at DESC")
             return [dict(row) for row in cursor.fetchall()]
 
-    def get_frozen_accounts(self) -> List[Dict[str, Any]]:
-        """Retrieve all accounts currently frozen in the sandbox."""
+    def get_disabled_users(self) -> List[Dict[str, Any]]:
+        """Retrieve all user accounts currently disabled in the sandbox."""
         with self._db_lock, self._get_connection() as conn:
-            cursor = conn.execute("SELECT * FROM frozen_accounts ORDER BY frozen_at DESC")
+            cursor = conn.execute("SELECT * FROM disabled_users ORDER BY disabled_at DESC")
             return [dict(row) for row in cursor.fetchall()]
 
     # --- Notification Operations ---
@@ -390,7 +390,7 @@ class SOARSandboxState:
             conn.execute("DELETE FROM blocked_ips;")
             conn.execute("DELETE FROM isolated_hosts;")
             conn.execute("DELETE FROM mfa_required_accounts;")
-            conn.execute("DELETE FROM frozen_accounts;")
+            conn.execute("DELETE FROM disabled_users;")
             conn.execute("DELETE FROM notifications;")
             conn.execute("DELETE FROM mitigation_actions;")
             conn.commit()

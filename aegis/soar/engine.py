@@ -10,7 +10,7 @@ from aegis.config.settings import get_settings
 from aegis.schemas.alert import Alert, MitigationAction
 from aegis.soar.actions import (
     BlockIPAction,
-    FreezeAccountAction,
+    DisableUserAction,
     IsolateHostAction,
     MFARequiredAction,
     NotifyAction,
@@ -40,7 +40,7 @@ class SOAREngine:
             ActionType.BLOCK_IP: BlockIPAction(self.sandbox),
             ActionType.ISOLATE_HOST: IsolateHostAction(self.sandbox),
             ActionType.MFA_REQUIRED: MFARequiredAction(self.sandbox),
-            ActionType.FREEZE_ACCOUNT: FreezeAccountAction(self.sandbox),
+            ActionType.DISABLE_USER: DisableUserAction(self.sandbox),
             ActionType.NOTIFY: NotifyAction(self.sandbox),
         }
 
@@ -77,10 +77,10 @@ class SOAREngine:
 
                     # 3. Handle Auto vs Analyst Approval modes
                     # Reversible low-impact actions (BLOCK_IP, MFA_REQUIRED, NOTIFY) execute automatically,
-                    # while high-impact containment (ISOLATE_HOST, FREEZE_ACCOUNT) strictly requires Analyst approval.
+                    # while high-impact containment (ISOLATE_HOST, DISABLE_USER) strictly requires Analyst approval.
                     is_auto = (pb.approval == ApprovalMode.AUTO) or (
                         act_type_enum in [ActionType.MFA_REQUIRED, ActionType.NOTIFY]
-                        and act_type_enum not in [ActionType.FREEZE_ACCOUNT, ActionType.ISOLATE_HOST]
+                        and act_type_enum not in [ActionType.DISABLE_USER, ActionType.ISOLATE_HOST]
                     )
 
                     if is_auto:
@@ -169,7 +169,7 @@ class SOAREngine:
             return _resolve_target_ip(alert)
         elif action_type == ActionType.ISOLATE_HOST:
             return _resolve_target_host(alert)
-        elif action_type in [ActionType.MFA_REQUIRED, ActionType.FREEZE_ACCOUNT]:
+        elif action_type in [ActionType.MFA_REQUIRED, ActionType.DISABLE_USER]:
             return _resolve_target_account(alert)
         elif action_type == ActionType.NOTIFY:
             return "soc_tier1_analysts"

@@ -51,6 +51,3 @@ data/raw/
 # macOS
 .DS_Store
 Icon?
-
-# Streamlit
-.streamlit/

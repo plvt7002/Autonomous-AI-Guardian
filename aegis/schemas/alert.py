@@ -26,14 +26,12 @@ class AlertStatus(str, Enum):
 
 
 class AlertCategory(str, Enum):
-    """Categorization of cybersecurity and fraud alerts."""
+    """Categorization of cybersecurity alerts."""
     NETWORK_INTRUSION = "NETWORK_INTRUSION"
-    FRAUD_RING = "FRAUD_RING"
     ANOMALOUS_ACCESS = "ANOMALOUS_ACCESS"
     MALWARE_C2 = "MALWARE_C2"
     DATA_EXFILTRATION = "DATA_EXFILTRATION"
     CREDENTIAL_STUFFING = "CREDENTIAL_STUFFING"
-    SUSPICIOUS_TRANSACTION = "SUSPICIOUS_TRANSACTION"
     OTHER = "OTHER"
 
 
@@ -58,22 +56,12 @@ class ThreatIntelContext(BaseModel):
     cached: bool = Field(default=False, description="Whether data was served from cache/mock")
 
 
-class FraudContext(BaseModel):
-    """Contextual metadata for fraud ring / transaction alerts."""
-    account_id: Optional[str] = Field(default=None, description="Impacted account ID")
-    transaction_id: Optional[str] = Field(default=None, description="Flagged transaction ID")
-    amount: Optional[float] = Field(default=None, description="Transaction amount")
-    fraud_score: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="GNN / ML fraud score")
-    ring_id: Optional[str] = Field(default=None, description="Associated fraud ring cluster ID")
-    related_entities: List[str] = Field(default_factory=list, description="Related graph nodes/accounts/cards")
-
-
 class MitigationAction(BaseModel):
     """Automated or manual SOAR mitigation action record."""
     action_id: str = Field(default_factory=lambda: f"act-{uuid.uuid4().hex[:12]}", description="Unique collision-resistant action ID")
     alert_id: Optional[str] = Field(default=None, description="Associated alert ID")
     event_id: Optional[str] = Field(default=None, description="Associated source event ID")
-    action_type: str = Field(..., description="Type of action e.g. BLOCK_IP, ISOLATE_HOST, MFA_REQUIRED, FREEZE_ACCOUNT, NOTIFY")
+    action_type: str = Field(..., description="Type of action e.g. BLOCK_IP, ISOLATE_HOST, MFA_REQUIRED, DISABLE_USER, NOTIFY")
     target: str = Field(..., description="Target entity e.g. 192.168.1.50 or host_01")
     status: str = Field(default="PENDING_APPROVAL", description="Status: PENDING_APPROVAL, APPROVED, REJECTED, EXECUTING, SUCCESS, FAILED, SKIPPED")
     approval_required: bool = Field(default=False, description="Whether human analyst approval is required")
@@ -104,7 +92,6 @@ class Alert(BaseModel):
     raw_event: Dict[str, Any] = Field(default_factory=dict, description="Original raw event telemetry")
     mitre_attack: List[MitreAttackMapping] = Field(default_factory=list, description="Associated MITRE ATT&CK techniques")
     threat_intel: Optional[ThreatIntelContext] = Field(default=None, description="Threat intel enrichment data")
-    fraud_context: Optional[FraudContext] = Field(default=None, description="Fraud-specific graph data")
     mitigation_actions: List[MitigationAction] = Field(default_factory=list, description="Executed or suggested SOAR actions")
     metadata: Dict[str, Any] = Field(default_factory=dict, description="Additional extensible metadata")
 
@@ -120,5 +107,4 @@ class AlertCreateRequest(BaseModel):
     raw_event: Optional[Dict[str, Any]] = None
     mitre_attack: Optional[List[MitreAttackMapping]] = None
     threat_intel: Optional[ThreatIntelContext] = None
-    fraud_context: Optional[FraudContext] = None
     metadata: Optional[Dict[str, Any]] = None

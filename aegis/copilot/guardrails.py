@@ -66,22 +66,6 @@ def extract_authorized_entities(context: IncidentContext) -> Dict[str, Set[str]]
         if "dst_ip" in raw:
             auth["ips"].add(str(raw["dst_ip"]).strip())
 
-    # Fraud entities
-    if context.fraud:
-        fr = context.fraud
-        if fr.get("primary_account"):
-            auth["accounts"].add(fr["primary_account"].strip().lower())
-        if fr.get("ring_id"):
-            auth["rings"].add(fr["ring_id"].strip().lower())
-        for acc in fr.get("member_accounts", []):
-            auth["accounts"].add(acc.strip().lower())
-        for dev in fr.get("shared_devices", []):
-            auth["devices"].add(dev.strip().lower())
-        for ip in fr.get("shared_ips", []):
-            auth["ips"].add(ip.strip())
-        for merch in fr.get("merchants", []):
-            auth["merchants"].add(merch.strip().lower())
-
     # SOAR targets
     for act in context.soar.get("actions", []):
         t = str(act.get("target", "")).strip().lower()

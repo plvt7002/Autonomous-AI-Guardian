@@ -16,10 +16,8 @@ from aegis.copilot.schemas import (
     IncidentReport,
     ReportGenerateRequest,
 )
-from aegis.copilot.service import CopilotService
 
 __all__ = [
-    "CopilotService",
     "IncidentContext",
     "IncidentReport",
     "CopilotStatus",

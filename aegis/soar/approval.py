@@ -8,7 +8,7 @@ from aegis.config.logging import get_logger
 from aegis.schemas.alert import Alert, MitigationAction
 from aegis.soar.actions import (
     BlockIPAction,
-    FreezeAccountAction,
+    DisableUserAction,
     IsolateHostAction,
     MFARequiredAction,
     NotifyAction,
@@ -68,9 +68,9 @@ def approve_action(
     if action.action_type == ActionType.ISOLATE_HOST.value:
         store.isolate_host(action.target, alert_id=action.alert_id, reason=f"Analyst approved isolation by {approved_by}")
         result_msg = f"Host {action.target} successfully isolated in sandbox by {approved_by}."
-    elif action.action_type == ActionType.FREEZE_ACCOUNT.value:
-        store.freeze_account(action.target, alert_id=action.alert_id, reason=f"Analyst approved freeze by {approved_by}")
-        result_msg = f"Account {action.target} successfully frozen by {approved_by}."
+    elif action.action_type == ActionType.DISABLE_USER.value:
+        store.disable_user(action.target, alert_id=action.alert_id, reason=f"Analyst approved user disable by {approved_by}")
+        result_msg = f"User account {action.target} successfully disabled by {approved_by}."
     elif action.action_type == ActionType.BLOCK_IP.value:
         store.block_ip(action.target, alert_id=action.alert_id, reason=f"Approved block by {approved_by}")
         result_msg = f"IP {action.target} blocked by {approved_by}."

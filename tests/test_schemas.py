@@ -11,7 +11,6 @@ from aegis.schemas.alert import (
     AlertCreateRequest,
     AlertSeverity,
     AlertStatus,
-    FraudContext,
     MitigationAction,
     MitreAttackMapping,
     ThreatIntelContext,
@@ -36,7 +35,7 @@ def test_alert_minimal_creation():
 
 
 def test_alert_full_creation():
-    """Verify Alert instantiation with complete threat intel, MITRE, fraud context, and mitigation."""
+    """Verify Alert instantiation with complete threat intel, MITRE, and mitigation context."""
     alert = Alert(
         title="Cobalt Strike C2 Beacon",
         description="Periodic beaconing to known malicious C2 infrastructure.",
@@ -63,12 +62,6 @@ def test_alert_full_creation():
             ioc_matches=["CobaltStrike_C2_IP"],
             cached=True,
         ),
-        fraud_context=FraudContext(
-            account_id="acc_9921",
-            fraud_score=0.89,
-            ring_id="ring_alpha",
-            related_entities=["card_4111", "ip_198.51.100.23"],
-        ),
         mitigation_actions=[
             MitigationAction(
                 action_type="BLOCK_IP",
@@ -84,7 +77,6 @@ def test_alert_full_creation():
     assert len(alert.mitre_attack) == 1
     assert alert.mitre_attack[0].technique_id == "T1071"
     assert alert.threat_intel.threat_actors == ["APT29"]
-    assert alert.fraud_context.ring_id == "ring_alpha"
     assert alert.mitigation_actions[0].action_type == "BLOCK_IP"
 
 

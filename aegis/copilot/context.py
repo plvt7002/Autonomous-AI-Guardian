@@ -44,6 +44,10 @@ def build_incident_context(alert: Alert) -> IncidentContext:
     elif "top_features" in meta:
         detection_facts["top_contributing_features"] = meta["top_features"]
 
+    # Multi-stage attack chain facts (from backend attack graph correlator)
+    if "attack_chain" in meta and isinstance(meta["attack_chain"], dict):
+        detection_facts["attack_chain"] = meta["attack_chain"]
+
     # Ingestion & Detection latency
     if "streaming" in meta and isinstance(meta["streaming"], dict):
         det_lat = meta["streaming"].get("detection_latency_ms")
@@ -110,30 +114,7 @@ def build_incident_context(alert: Alert) -> IncidentContext:
         "action_latency_ms": soar_meta.get("action_latency_ms"),
     }
 
-    # 5. Fraud Syndicate Facts
-    fraud_facts: Optional[Dict[str, Any]] = None
-    if alert.fraud_context:
-        fc = alert.fraud_context
-        fraud_ring_meta = meta.get("fraud_ring", {}) if isinstance(meta.get("fraud_ring"), dict) else {}
-        fraud_facts = {
-            "primary_account": fc.account_id,
-            "ring_id": fc.ring_id or fraud_ring_meta.get("ring_id"),
-            "fraud_score": fc.fraud_score,
-            "total_amount": fc.amount or fraud_ring_meta.get("total_amount"),
-            "related_entities": fc.related_entities,
-            "member_accounts": fraud_ring_meta.get("accounts", [fc.account_id] if fc.account_id else []),
-            "shared_devices": fraud_ring_meta.get("devices", []),
-            "shared_ips": fraud_ring_meta.get("ips", []),
-            "shared_cards": fraud_ring_meta.get("cards", []),
-            "merchants": fraud_ring_meta.get("merchants", []),
-            "transaction_count": fraud_ring_meta.get("transaction_count"),
-            "evidence": fraud_ring_meta.get("evidence", []),
-            "backend": meta.get("detection_backend", "graphsage"),
-        }
-    elif "fraud_ring" in meta and isinstance(meta["fraud_ring"], dict):
-        fraud_facts = meta["fraud_ring"]
-
-    # 6. Compute Canonical SHA256 Context Hash
+    # 5. Compute Canonical SHA256 Context Hash
     raw_payload = {
         "alert_id": alert.id,
         "event_id": alert.event_id,
@@ -145,7 +126,6 @@ def build_incident_context(alert: Alert) -> IncidentContext:
         "threat_intel": threat_intel_facts,
         "mitre": mitre_facts,
         "soar": soar_facts,
-        "fraud": fraud_facts,
     }
     canonical_str = json.dumps(raw_payload, sort_keys=True, default=str)
     context_hash = hashlib.sha256(canonical_str.encode("utf-8")).hexdigest()
@@ -164,6 +144,5 @@ def build_incident_context(alert: Alert) -> IncidentContext:
         threat_intel=threat_intel_facts,
         mitre_attack=mitre_facts,
         soar=soar_facts,
-        fraud=fraud_facts,
         context_hash=context_hash,
     )

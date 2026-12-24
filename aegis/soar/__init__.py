@@ -2,7 +2,7 @@
 
 from aegis.soar.actions import (
     BlockIPAction,
-    FreezeAccountAction,
+    DisableUserAction,
     IsolateHostAction,
     MFARequiredAction,
     NotifyAction,
@@ -25,7 +25,7 @@ __all__ = [
     "BlockIPAction",
     "IsolateHostAction",
     "MFARequiredAction",
-    "FreezeAccountAction",
+    "DisableUserAction",
     "NotifyAction",
     "ActionStatus",
     "ActionType",

@@ -63,6 +63,12 @@ class MitreTechniqueMapping(BaseModel):
     rationale: str = Field(..., description="Specific justification for mapping the detected behavior")
     confidence: float = Field(default=0.90, ge=0.0, le=1.0, description="Confidence in mapping accuracy (0-1)")
     source: str = Field(default="MITRE ATT&CK", description="Framework reference source")
+    kill_chain_stage: Optional[int] = Field(
+        default=None,
+        ge=1,
+        le=7,
+        description="Normalized cyber kill-chain stage order (1-7)",
+    )
 
 
 class SeverityCalculation(BaseModel):

@@ -25,6 +25,11 @@ class BaseLLMProvider(ABC):
         pass
 
 
+def _plural(count: int, singular: str, plural: Optional[str] = None) -> str:
+    """Return singular or plural noun form based on count."""
+    return singular if count == 1 else (plural or f"{singular}s")
+
+
 class OfflineTemplateProvider(BaseLLMProvider):
     """Deterministic, zero-dependency offline report generator.
 
@@ -37,12 +42,7 @@ class OfflineTemplateProvider(BaseLLMProvider):
 
     def generate_report(self, context: IncidentContext, prompt: str = "") -> IncidentReport:
         """Construct structured report deterministically from context facts."""
-        is_fraud = context.category == "FRAUD_RING" or context.fraud is not None
-
-        if is_fraud:
-            report = self._build_fraud_report(context)
-        else:
-            report = self._build_network_report(context)
+        report = self._build_network_report(context)
 
         # Validate against guardrails
         is_valid, notes = validate_incident_report(report, context)
@@ -60,13 +60,56 @@ class OfflineTemplateProvider(BaseLLMProvider):
         dst_ip = ctx.threat_intel.get("destination_ip") if ctx.threat_intel else None
 
         # 1. Executive Summary
-        src_desc = f" originating from host `{src_ip}`" if src_ip else ""
-        exec_summary = (
-            f"AEGIS Autonomous Detection Engine identified a high-confidence {ctx.severity} severity "
-            f"security event: **{attack_type}**{src_desc}. "
-            f"Deterministic ML classifiers evaluated this activity with a {conf_pct} confidence score. "
-            f"Mitigation playbooks have been triggered in accordance with configured SOC safety policies."
-        )
+        chain = ctx.detection.get("attack_chain") if isinstance(ctx.detection, dict) else None
+        if isinstance(chain, dict) and chain.get("stage_names"):
+            stage_names = chain["stage_names"]
+            hosts = chain.get("compromised_hosts") or []
+            users = chain.get("compromised_users") or []
+            exfil = chain.get("exfil_destinations") or []
+            edge_count = chain.get("edge_count")
+            stage_count = len(stage_names)
+            signal_clusters = int(chain.get("signal_clusters", 0))
+            raw_events = int(chain.get("total_raw_events", 0))
+            host_count = len(hosts)
+            user_count = len(users)
+
+            stage_word = _plural(stage_count, "stage", "stages")
+            category_word = _plural(stage_count, "category", "categories")
+            cluster_word = _plural(signal_clusters, "cluster", "clusters")
+            event_word = _plural(raw_events, "event", "events")
+            host_word = _plural(host_count, "host", "hosts")
+            account_word = _plural(user_count, "account", "accounts")
+            dest_word = _plural(len(exfil), "destination", "destinations")
+
+            if edge_count == 0:
+                exec_summary = (
+                    f"Observed {stage_count:,} MITRE tactic {category_word} across "
+                    f"{signal_clusters:,} unlinked NetFlow {cluster_word} "
+                    f"({raw_events:,} raw {event_word}): {' → '.join(stage_names)}. "
+                    f"Source telemetry omitted pivotable IP or host identifiers, so no causal attack-path edges were formed. "
+                    f"Observed entities: {host_count:,} {host_word} ({', '.join(hosts) or 'none'}) and "
+                    f"{user_count:,} {account_word} ({', '.join(users) or 'none'})."
+                )
+            else:
+                exec_summary = (
+                    f"Reconstructed multi-stage intrusion spanning {stage_count:,} kill-chain {stage_word} "
+                    f"({' → '.join(stage_names)}) across {signal_clusters:,} correlated signal {cluster_word} "
+                    f"({raw_events:,} raw {event_word}). "
+                    f"Initial activity originated from {chain.get('initial_attacker_ip') or 'unknown external source'} "
+                    f"targeting {chain.get('patient_zero_host') or 'internal assets'}. "
+                    f"Impacted entities: {host_count:,} {host_word} ({', '.join(hosts) or 'none'}) and "
+                    f"{user_count:,} {account_word} ({', '.join(users) or 'none'})."
+                )
+                if exfil:
+                    exec_summary += f" Suspected exfiltration {dest_word}: {', '.join(exfil)}."
+        else:
+            src_desc = f" originating from host `{src_ip}`" if src_ip else ""
+            exec_summary = (
+                f"AEGIS Autonomous Detection Engine identified a high-confidence {ctx.severity} severity "
+                f"security event: **{attack_type}**{src_desc}. "
+                f"Deterministic ML classifiers evaluated this activity with a {conf_pct} confidence score. "
+                f"Mitigation playbooks have been triggered in accordance with configured SOC safety policies."
+            )
 
         # 2. Detection Summary
         det_method = det.get("detection_method", ctx.source)
@@ -144,8 +187,10 @@ class OfflineTemplateProvider(BaseLLMProvider):
             action_descs = []
             for a in soar_actions:
                 action_descs.append(f"**{a.get('action_type')}** on `{a.get('target')}` (Status: `{a.get('status')}`)")
-            pb_matched = ", ".join(ctx.soar.get("playbooks_matched", [])) or "default_policy"
-            resp_summary = f"Triggered SOAR Playbook(s): `{pb_matched}`.\nExecuted / Staged Actions: " + "; ".join(action_descs)
+            pb_list = ctx.soar.get("playbooks_matched", [])
+            pb_matched = ", ".join(pb_list) or "default_policy"
+            pb_word = _plural(len(pb_list) or 1, "Playbook", "Playbooks")
+            resp_summary = f"Triggered SOAR {pb_word}: `{pb_matched}`.\nExecuted / Staged Actions: " + "; ".join(action_descs)
         else:
             resp_summary = "No automated SOAR actions executed for this alert."
 
@@ -165,125 +210,6 @@ class OfflineTemplateProvider(BaseLLMProvider):
             "Encrypted application layer payload contents were not inspected by flow telemetry.",
             "Threat actor attribution is unconfirmed without external host forensic artifacts.",
             "Telemetry reflects local network sensor vantage point in an isolated sandbox environment.",
-        ]
-
-        return IncidentReport(
-            report_id=f"rep-{uuid.uuid4().hex[:12]}",
-            alert_id=ctx.alert_id,
-            generated_at=datetime.now(timezone.utc),
-            provider=self.provider_name,
-            is_valid=True,
-            executive_summary=exec_summary,
-            detection_summary=det_summary,
-            observed_evidence=evidence,
-            evidence_breakdown=evidence,
-            analyst_interpretation=interpretation,
-            threat_intelligence=ti_summary,
-            mitre_context=mitre_summary,
-            impact_and_risk=impact,
-            current_response=resp_summary,
-            recommended_analyst_next_steps=next_steps,
-            limitations_and_missing_info=limitations,
-        )
-
-    def _build_fraud_report(self, ctx: IncidentContext) -> IncidentReport:
-        """Build deterministic report for Coordinated Fraud Ring / Graph Syndicate alerts."""
-        fr = ctx.fraud or {}
-        ring_id = fr.get("ring_id", "ring-cluster-unknown")
-        score_pct = f"{ctx.confidence_score * 100:.1f}%"
-        accs = fr.get("member_accounts", [])
-        devs = fr.get("shared_devices", [])
-        ips = fr.get("shared_ips", [])
-        merchs = fr.get("merchants", [])
-        total_amt = fr.get("total_amount", 0.0)
-        backend = fr.get("backend", "graphsage")
-
-        # 1. Executive Summary
-        exec_summary = (
-            f"AEGIS Fraud Analytics Engine detected a coordinated multi-account syndicate (**{ring_id}**) "
-            f"involving {len(accs)} interconnected accounts, {len(devs)} shared hardware devices, "
-            f"and {len(ips)} shared IP addresses with a total transacted volume of ${total_amt:,.2f}. "
-            f"Graph-based risk scoring assessed this cluster at **{ctx.severity}** risk ({score_pct} confidence)."
-        )
-
-        # 2. Detection Summary
-        det_summary = (
-            f"Graph-based risk scoring was executed using the `{backend}` detector backend. "
-            f"The account cluster was isolated via bipartite projection over shared hardware identifiers "
-            f"and proxy network endpoints, generating a composite risk score of {score_pct}."
-        )
-
-        # 3. Observed Evidence (Strict Telemetry Facts)
-        evidence = [
-            f"Syndicate Cluster ID: {ring_id}",
-            f"Composite Fraud Risk Score: {score_pct}",
-            f"Member Accounts ({len(accs)}): {', '.join(accs[:6])}{' (+more)' if len(accs) > 6 else ''}",
-            f"Shared Physical Devices ({len(devs)}): {', '.join(devs)}",
-            f"Shared IP Endpoints ({len(ips)}): {', '.join(ips)}",
-            f"Target Merchants ({len(merchs)}): {', '.join(merchs)}",
-            f"Total Transacted Amount: ${total_amt:,.2f} across {fr.get('transaction_count', len(accs))} operations",
-        ]
-        for ev in fr.get("evidence", []):
-            evidence.append(f"Topology Proof: {ev}")
-
-        # 4. Analyst Interpretation (Derived Cautious Assessment)
-        interpretation = (
-            f"Graph connectivity demonstrates that {len(accs)} separate accounts share {len(devs)} hardware device(s) "
-            f"and {len(ips)} IP address(es) to conduct transactions totaling ${total_amt:,.2f}. "
-            "This structural overlap indicates coordinated multi-account connectivity. "
-            "Criminal intent, synthetic identity fraud, or money laundering is not established solely from telemetry "
-            "and requires manual review by the organization's fraud and compliance team."
-        )
-
-        # 5. Threat Intelligence
-        if ips:
-            ti_summary = (
-                f"Shared IP endpoints ({', '.join(ips)}) were checked against local network intelligence. "
-                "Endpoint reuse across multiple disparate account tokens was observed in the entity graph."
-            )
-        else:
-            ti_summary = "Threat intelligence enrichment not available in AEGIS telemetry."
-
-        # 6. MITRE Context (Explicitly unmapped for pure financial fraud rings without network exploitation)
-        if ctx.mitre_attack:
-            mitre_entries = []
-            for m in ctx.mitre_attack:
-                mitre_entries.append(
-                    f"`{m.get('technique_id')}` - **{m.get('technique_name')}** (Tactic: {m.get('tactic_name', 'Unknown')})"
-                )
-            mitre_summary = "Mapped MITRE ATT&CK Techniques:\n" + "\n".join(f"- {e}" for e in mitre_entries)
-        else:
-            mitre_summary = "MITRE ATT&CK mapping: Not available / not directly established by current telemetry."
-
-        # 7. Impact & Risk
-        impact = (
-            f"Monetary transacted volume across {len(merchs)} merchant endpoint(s) is ${total_amt:,.2f}. "
-            "Rapid multi-account transacting across common devices presents operational and chargeback risk."
-        )
-
-        # 8. Current Response
-        soar_actions = ctx.soar.get("actions", [])
-        action_descs = []
-        for a in soar_actions:
-            action_descs.append(f"**{a.get('action_type')}** on `{a.get('target')}` (Status: `{a.get('status')}`)")
-        resp_summary = (
-            "Automated Step-Up MFA Challenge (`MFA_REQUIRED`) executed in sandbox. "
-            f"Account Freeze (`FREEZE_ACCOUNT`) staged as `PENDING_APPROVAL` awaiting fraud specialist review.\n"
-            + ("Actions: " + "; ".join(action_descs) if action_descs else "")
-        )
-
-        # 9. Analyst Next Steps (Advisory without legal mandate assertions)
-        next_steps = [
-            f"Review entity graph visualization for syndicate cluster `{ring_id}` in the SOC dashboard.",
-            f"Inspect and approve pending `FREEZE_ACCOUNT` action for primary account `{fr.get('primary_account', 'primary')}` if containment is warranted.",
-            "Verify device fingerprints with merchant anti-fraud records to evaluate secondary account links.",
-            "Consider review by the organization's fraud and compliance team to determine if formal reporting is warranted.",
-        ]
-
-        # 10. Limitations
-        limitations = [
-            "Cardholder identity verification relies on issuer banking records not stored in AEGIS.",
-            "Off-chain or external P2P settlement channels outside the observed transaction stream are unconfirmed.",
         ]
 
         return IncidentReport(

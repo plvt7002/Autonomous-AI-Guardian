@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# AEGIS — Local Development Runner Script
+# TRACE — Local Development Runner Script
 # ==============================================================================
 
 set -e
@@ -8,9 +8,14 @@ set -e
 # Change to project root directory
 cd "$(dirname "$0")/.."
 
-# Activate virtualenv if present
-if [ -d ".venv" ]; then
+# Resolve Python interpreter (.venv/bin/python with fallback to python3)
+if [ -x ".venv/bin/python" ]; then
+    PYTHON_BIN=".venv/bin/python"
+elif [ -d ".venv" ] && [ -f ".venv/bin/activate" ]; then
     source .venv/bin/activate
+    PYTHON_BIN="python3"
+else
+    PYTHON_BIN="python3"
 fi
 
 # Ensure .env exists
@@ -19,33 +24,19 @@ if [ ! -f ".env" ]; then
     cp .env.example .env
 fi
 
-MODE="${1:-all}"
+MODE="${1:-api}"
 
 case "$MODE" in
     api)
-        echo "🛡️ Starting AEGIS FastAPI server on http://localhost:8000..."
-        python -m uvicorn aegis.api.main:app --host 0.0.0.0 --port 8000 --reload
-        ;;
-    dashboard)
-        echo "📊 Starting AEGIS SOC Dashboard on http://localhost:8501..."
-        python -m streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
-        ;;
-    all)
-        echo "🚀 Starting AEGIS API and Dashboard in parallel..."
-        python -m uvicorn aegis.api.main:app --host 0.0.0.0 --port 8000 &
-        API_PID=$!
-        python -m streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0 &
-        DASH_PID=$!
-
-        trap "kill $API_PID $DASH_PID 2>/dev/null" EXIT INT TERM
-        wait
+        echo "🛡️ Starting TRACE FastAPI backend server on http://localhost:8000..."
+        "$PYTHON_BIN" -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
         ;;
     test)
         echo "🧪 Running Pytest suite..."
-        pytest -v
+        "$PYTHON_BIN" -m pytest -v
         ;;
     *)
-        echo "Usage: $0 [api|dashboard|all|test]"
+        echo "Usage: $0 [api|test]"
         exit 1
         ;;
 esac
